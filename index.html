@@ -3,634 +3,474 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="МК СМР">
-<title>МК СМР — Вовлечённость 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>МК СМР 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0f1e;
-    --surface: #111827;
-    --surface2: #1a2236;
-    --surface3: #212d42;
-    --border: rgba(255,255,255,0.08);
-    --accent: #3b82f6;
-    --accent2: #60a5fa;
-    --green: #22c55e;
-    --yellow: #f59e0b;
-    --red: #ef4444;
-    --purple: #a855f7;
-    --text: #f1f5f9;
-    --text2: #94a3b8;
-    --text3: #64748b;
-    --radius: 16px;
-    --radius-sm: 10px;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html, body { height:100%; background:var(--bg); color:var(--text); font-family:'Geologica',sans-serif; overflow:hidden; position:fixed; width:100%; }
+:root{
+  --bg:#060a12;--s1:#0d1420;--s2:#131d2e;--s3:#1a2540;--s4:#1f2d4a;
+  --b:#ffffff10;--b2:#ffffff1c;
+  --a:#4f8ef7;--a2:#7ab3ff;
+  --g:linear-gradient(135deg,#4f8ef7 0%,#7c3aed 100%);
+  --green:#22d3a5;--yellow:#fbbf24;--red:#f87171;--purple:#a78bfa;--orange:#fb923c;
+  --t1:#eef2ff;--t2:#8899bb;--t3:#4a5980;
+  --r:16px;--rs:10px;
+  --pt:env(safe-area-inset-top,44px);--pb:env(safe-area-inset-bottom,20px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-family:'Onest',sans-serif;position:fixed;width:100%}
 
 /* SCREENS */
-.screen { position:fixed; inset:0; display:flex; flex-direction:column; transition:transform .35s cubic-bezier(.4,0,.2,1), opacity .35s; }
-.screen.hidden { transform:translateX(100%); opacity:0; pointer-events:none; }
-.screen.slide-left { transform:translateX(-100%); opacity:0; pointer-events:none; }
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;will-change:transform;background:var(–bg)}
+.scr.out{transform:translateX(100%);pointer-events:none;opacity:0}
+.scr.back{transform:translateX(-25%);pointer-events:none;opacity:0}
 
 /* HEADER */
-.header {
-background:rgba(10,15,30,0.95);
-backdrop-filter:blur(20px);
-padding:env(safe-area-inset-top, 44px) 20px 16px;
-display:flex; align-items:center; gap:12px;
-border-bottom:1px solid var(–border);
-flex-shrink:0; z-index:10;
-}
-.header-back {
-width:36px; height:36px; border-radius:10px;
-background:var(–surface2); border:none; color:var(–text2);
-display:flex; align-items:center; justify-content:center;
-font-size:18px; cursor:pointer; flex-shrink:0;
-}
-.header-title { flex:1; }
-.header-title h1 { font-size:17px; font-weight:700; }
-.header-title p { font-size:12px; color:var(–text3); margin-top:1px; }
-.header-action {
-width:36px; height:36px; border-radius:10px;
-background:var(–accent); border:none; color:#fff;
-display:flex; align-items:center; justify-content:center;
-font-size:18px; cursor:pointer; flex-shrink:0;
-}
+.hdr{padding:calc(var(–pt) + 4px) 16px 12px;display:flex;align-items:center;gap:10px;background:rgba(6,10,18,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(–b);flex-shrink:0;z-index:10}
+.btn-back{width:36px;height:36px;border-radius:10px;background:var(–s2);border:1px solid var(–b);color:var(–t2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}
+.hdr-mid{flex:1;min-width:0}
+.hdr-mid h1{font-family:‘Unbounded’;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-mid p{font-size:11px;color:var(–t3);margin-top:1px}
+.btn-hdr{height:34px;border-radius:10px;background:var(–s2);border:1px solid var(–b);color:var(–t2);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.btn-hdr.accent{background:var(–g);border:none;color:#fff}
+.btn-hdr.green{background:rgba(34,211,165,.15);border-color:rgba(34,211,165,.25);color:var(–green)}
 
-/* SCROLLABLE CONTENT */
-.content { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:env(safe-area-inset-bottom, 20px); }
-.content-pad { padding:16px; }
-
-/* HOME SCREEN */
-.home-hero {
-background:linear-gradient(135deg, #1e3a5f 0%, #0f2040 50%, #1a1040 100%);
-margin:16px; border-radius:20px; padding:24px;
-position:relative; overflow:hidden;
-}
-.home-hero::before {
-content:’’; position:absolute; inset:0;
-background:radial-gradient(circle at 80% 20%, rgba(59,130,246,0.15) 0%, transparent 60%);
-}
-.home-hero-label { font-size:11px; color:var(–accent2); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
-.home-hero-title { font-size:28px; font-weight:800; margin-top:6px; line-height:1.1; }
-.home-hero-sub { font-size:13px; color:var(–text2); margin-top:8px; }
-.hero-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:20px; }
-.hero-stat { background:rgba(255,255,255,0.06); border-radius:12px; padding:12px 10px; text-align:center; }
-.hero-stat-val { font-size:22px; font-weight:800; font-family:‘JetBrains Mono’; }
-.hero-stat-val.green { color:var(–green); }
-.hero-stat-val.yellow { color:var(–yellow); }
-.hero-stat-val.blue { color:var(–accent2); }
-.hero-stat-label { font-size:10px; color:var(–text3); margin-top:3px; }
-
-/* PROGRESS BAR */
-.progress-section { margin:0 16px 16px; }
-.progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-.progress-title { font-size:13px; font-weight:600; color:var(–text2); }
-.progress-pct { font-size:13px; font-weight:700; font-family:‘JetBrains Mono’; color:var(–accent2); }
-.progress-bar { height:8px; background:var(–surface3); border-radius:99px; overflow:hidden; }
-.progress-fill { height:100%; border-radius:99px; background:linear-gradient(90deg, var(–accent), var(–green)); transition:width 1s cubic-bezier(.4,0,.2,1); }
-.progress-target { display:flex; justify-content:flex-end; margin-top:4px; font-size:10px; color:var(–text3); }
-
-/* QUARTER CARDS */
-.section-title { font-size:13px; font-weight:600; color:var(–text3); text-transform:uppercase; letter-spacing:0.8px; padding:0 16px; margin-bottom:10px; }
-.quarters-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 16px; margin-bottom:20px; }
-.q-card {
-background:var(–surface); border:1px solid var(–border);
-border-radius:var(–radius); padding:16px; cursor:pointer;
-transition:transform .15s, background .15s; position:relative; overflow:hidden;
-}
-.q-card:active { transform:scale(0.97); background:var(–surface2); }
-.q-card-accent { position:absolute; top:0; left:0; right:0; height:3px; border-radius:var(–radius) var(–radius) 0 0; }
-.q-card-label { font-size:11px; font-weight:600; color:var(–text3); text-transform:uppercase; letter-spacing:0.8px; margin-top:2px; }
-.q-card-name { font-size:15px; font-weight:700; margin-top:4px; }
-.q-card-period { font-size:11px; color:var(–text3); margin-top:2px; }
-.q-card-stat { margin-top:12px; }
-.q-card-stat-val { font-size:24px; font-weight:800; font-family:‘JetBrains Mono’; }
-.q-card-stat-sub { font-size:10px; color:var(–text3); margin-top:1px; }
-.q-mini-bar { height:4px; background:var(–surface3); border-radius:99px; overflow:hidden; margin-top:8px; }
-.q-mini-fill { height:100%; border-radius:99px; transition:width 1s; }
-
-/* EVENTS LIST */
-.events-list { padding:0 16px; display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
-.event-card {
-background:var(–surface); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:14px 16px;
-display:flex; align-items:center; gap:12px; cursor:pointer;
-transition:background .15s; position:relative;
-}
-.event-card:active { background:var(–surface2); }
-.event-icon {
-width:40px; height:40px; border-radius:10px; flex-shrink:0;
-display:flex; align-items:center; justify-content:center; font-size:18px;
-}
-.event-info { flex:1; min-width:0; }
-.event-name { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.event-meta { font-size:11px; color:var(–text3); margin-top:2px; }
-.event-count {
-background:var(–surface2); border-radius:8px; padding:4px 8px;
-font-size:12px; font-weight:700; font-family:‘JetBrains Mono’; flex-shrink:0;
-}
-.event-count.has-data { background:rgba(34,197,94,0.15); color:var(–green); }
-.event-arrow { color:var(–text3); font-size:14px; flex-shrink:0; }
-
-/* SEARCH */
-.search-wrap { padding:12px 16px; position:sticky; top:0; background:var(–bg); z-index:5; }
-.search-box {
-background:var(–surface); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:12px 16px 12px 42px;
-font-size:15px; font-family:‘Geologica’; color:var(–text);
-width:100%; outline:none; position:relative;
--webkit-appearance:none;
-}
-.search-box:focus { border-color:var(–accent); }
-.search-wrap .search-icon { position:absolute; left:28px; top:50%; transform:translateY(-50%); color:var(–text3); font-size:16px; pointer-events:none; }
-.search-filter { display:flex; gap:8px; overflow-x:auto; padding:8px 16px 0; scrollbar-width:none; }
-.search-filter::-webkit-scrollbar { display:none; }
-.filter-chip {
-flex-shrink:0; background:var(–surface); border:1px solid var(–border);
-border-radius:99px; padding:6px 12px; font-size:12px; font-weight:500;
-cursor:pointer; white-space:nowrap; transition:all .15s; color:var(–text2);
-}
-.filter-chip.active { background:var(–accent); border-color:var(–accent); color:#fff; }
-
-/* PEOPLE LIST */
-.people-list { padding:0 16px; display:flex; flex-direction:column; gap:6px; }
-.person-row {
-background:var(–surface); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:12px 14px;
-display:flex; align-items:center; gap:12px; cursor:pointer;
-transition:background .15s;
-}
-.person-row:active { background:var(–surface2); }
-.person-avatar {
-width:38px; height:38px; border-radius:10px; flex-shrink:0;
-background:var(–surface2); display:flex; align-items:center; justify-content:center;
-font-size:14px; font-weight:700; color:var(–text2);
-}
-.person-avatar.mk { background:rgba(59,130,246,0.2); color:var(–accent2); }
-.person-info { flex:1; min-width:0; }
-.person-fio { font-size:14px; font-weight:600; }
-.person-dept { font-size:11px; color:var(–text3); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.score-badge {
-width:36px; height:36px; border-radius:10px; flex-shrink:0;
-display:flex; align-items:center; justify-content:center;
-font-size:16px; font-weight:800; font-family:‘JetBrains Mono’;
-transition:all .2s;
-}
-.score-badge.s0 { background:var(–surface2); color:var(–text3); }
-.score-badge.s1 { background:rgba(59,130,246,0.2); color:var(–accent2); }
-.score-badge.s2 { background:rgba(34,197,94,0.2); color:var(–green); }
-.score-badge.s3 { background:rgba(245,158,11,0.2); color:var(–yellow); }
-.score-badge.sm1 { background:rgba(239,68,68,0.15); color:var(–red); font-size:12px; }
-
-/* SCORE PICKER */
-.score-picker-overlay {
-position:fixed; inset:0; background:rgba(0,0,0,0.7);
-z-index:100; display:flex; align-items:flex-end;
-backdrop-filter:blur(4px);
-transition:opacity .2s;
-}
-.score-picker-overlay.hidden { opacity:0; pointer-events:none; }
-.score-picker {
-width:100%; background:var(–surface);
-border-radius:24px 24px 0 0; padding:0 0 env(safe-area-inset-bottom,20px);
-transform:translateY(0); transition:transform .3s cubic-bezier(.4,0,.2,1);
-}
-.score-picker-overlay.hidden .score-picker { transform:translateY(100%); }
-.picker-handle { width:36px; height:4px; background:var(–border); border-radius:99px; margin:12px auto 0; }
-.picker-person { padding:16px 20px 12px; border-bottom:1px solid var(–border); }
-.picker-person-name { font-size:16px; font-weight:700; }
-.picker-person-dept { font-size:12px; color:var(–text3); margin-top:2px; }
-.picker-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px 20px; }
-.picker-opt {
-border-radius:var(–radius-sm); padding:16px 12px; cursor:pointer;
-border:2px solid transparent; text-align:center;
-transition:all .15s; -webkit-tap-highlight-color:transparent;
-}
-.picker-opt:active { transform:scale(0.97); }
-.picker-opt-score { font-size:28px; font-weight:800; font-family:‘JetBrains Mono’; }
-.picker-opt-label { font-size:11px; margin-top:4px; font-weight:500; }
-.opt-none { background:rgba(255,255,255,0.04); }
-.opt-none .picker-opt-score { color:var(–text3); }
-.opt-none .picker-opt-label { color:var(–text3); }
-.opt-1 { background:rgba(59,130,246,0.1); }
-.opt-1 .picker-opt-score { color:var(–accent2); }
-.opt-1 .picker-opt-label { color:var(–accent2); }
-.opt-2 { background:rgba(34,197,94,0.1); }
-.opt-2 .picker-opt-score { color:var(–green); }
-.opt-2 .picker-opt-label { color:var(–green); }
-.opt-3 { background:rgba(245,158,11,0.1); }
-.opt-3 .picker-opt-score { color:var(–yellow); }
-.opt-3 .picker-opt-label { color:var(–yellow); }
-.opt-m1 { background:rgba(239,68,68,0.1); }
-.opt-m1 .picker-opt-score { color:var(–red); font-size:20px; }
-.opt-m1 .picker-opt-label { color:var(–red); }
-.picker-opt.selected { border-color:currentColor; }
-.picker-cancel {
-width:calc(100% - 40px); margin:0 20px 8px;
-background:var(–surface2); border:none; border-radius:var(–radius-sm);
-padding:14px; font-size:15px; font-family:‘Geologica’; color:var(–text2);
-font-weight:600; cursor:pointer;
-}
-
-/* CREATE EVENT MODAL */
-.modal-overlay {
-position:fixed; inset:0; background:rgba(0,0,0,0.7);
-z-index:200; display:flex; align-items:flex-end;
-backdrop-filter:blur(4px); transition:opacity .2s;
-}
-.modal-overlay.hidden { opacity:0; pointer-events:none; }
-.modal {
-width:100%; background:var(–surface);
-border-radius:24px 24px 0 0;
-padding:0 20px env(safe-area-inset-bottom,20px);
-max-height:80vh; overflow-y:auto;
-transform:translateY(0); transition:transform .3s cubic-bezier(.4,0,.2,1);
-}
-.modal-overlay.hidden .modal { transform:translateY(100%); }
-.modal-title { font-size:18px; font-weight:800; padding:20px 0 16px; border-bottom:1px solid var(–border); margin-bottom:16px; }
-.form-label { font-size:12px; font-weight:600; color:var(–text3); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px; display:block; }
-.form-input {
-width:100%; background:var(–surface2); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:13px 14px;
-font-size:15px; font-family:‘Geologica’; color:var(–text);
-outline:none; -webkit-appearance:none; margin-bottom:14px;
-}
-.form-input:focus { border-color:var(–accent); }
-.form-select {
-width:100%; background:var(–surface2); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:13px 14px;
-font-size:15px; font-family:‘Geologica’; color:var(–text);
-outline:none; -webkit-appearance:none; margin-bottom:14px;
-background-image:url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%2364748b’ stroke-width=‘2’ fill=‘none’/%3E%3C/svg%3E”);
-background-repeat:no-repeat; background-position:right 14px center;
-}
-.btn-primary {
-width:100%; background:var(–accent); border:none;
-border-radius:var(–radius-sm); padding:15px;
-font-size:16px; font-weight:700; font-family:‘Geologica’; color:#fff;
-cursor:pointer; margin-top:4px;
-}
-.btn-primary:active { opacity:0.85; }
-
-/* TOAST */
-.toast {
-position:fixed; bottom:calc(env(safe-area-inset-bottom,20px) + 80px); left:50%;
-transform:translateX(-50%) translateY(20px);
-background:rgba(30,40,60,0.95); backdrop-filter:blur(10px);
-border:1px solid var(–border); border-radius:12px;
-padding:10px 18px; font-size:13px; font-weight:600;
-white-space:nowrap; z-index:300;
-transition:all .3s cubic-bezier(.4,0,.2,1);
-opacity:0; pointer-events:none;
-}
-.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-
-/* STATS SCREEN */
-.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px; }
-.stat-card { background:var(–surface); border:1px solid var(–border); border-radius:var(–radius); padding:16px; }
-.stat-card-val { font-size:32px; font-weight:800; font-family:‘JetBrains Mono’; }
-.stat-card-label { font-size:12px; color:var(–text3); margin-top:4px; }
-.top-list { padding:0 16px; }
-.top-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(–border); }
-.top-rank { width:24px; font-size:14px; font-weight:800; font-family:‘JetBrains Mono’; color:var(–text3); text-align:center; }
-.top-rank.gold { color:#f59e0b; }
-.top-rank.silver { color:#94a3b8; }
-.top-rank.bronze { color:#d97706; }
-.top-info { flex:1; }
-.top-name { font-size:13px; font-weight:600; }
-.top-count { font-size:11px; color:var(–text3); }
-.top-score { font-size:18px; font-weight:800; font-family:‘JetBrains Mono’; color:var(–green); }
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(–pb) + 72px)}
 
 /* BOTTOM NAV */
-.bottom-nav {
-position:fixed; bottom:0; left:0; right:0;
-background:rgba(10,15,30,0.95); backdrop-filter:blur(20px);
-border-top:1px solid var(–border);
-padding:8px 0 env(safe-area-inset-bottom,8px);
-display:flex; z-index:50;
-}
-.nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:6px 0; }
-.nav-icon { font-size:22px; transition:transform .2s; }
-.nav-btn.active .nav-icon { transform:scale(1.15); }
-.nav-label { font-size:10px; font-weight:600; color:var(–text3); }
-.nav-btn.active .nav-label { color:var(–accent2); }
+.bnav{position:fixed;bottom:0;left:0;right:0;padding:8px 0 calc(var(–pb) + 4px);display:flex;background:rgba(6,10,18,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(–b);z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0}
+.nb-ic{font-size:22px;transition:transform .15s}
+.nb.on .nb-ic{transform:scale(1.15)}
+.nb-lb{font-size:9px;font-weight:700;font-family:‘Unbounded’;color:var(–t3);letter-spacing:.3px}
+.nb.on .nb-lb{color:var(–a2)}
 
-/* EMPTY STATE */
-.empty { text-align:center; padding:60px 20px; color:var(–text3); }
-.empty-icon { font-size:48px; margin-bottom:16px; }
-.empty-text { font-size:15px; }
+/* === HOME === */
+.hero-card{margin:14px;border-radius:22px;padding:22px;background:linear-gradient(150deg,#0e2040 0%,#0c1730 60%,#0a1225 100%);border:1px solid #ffffff0e;position:relative;overflow:hidden}
+.hero-card::before{content:’’;position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(79,142,247,.12),transparent 65%);pointer-events:none}
+.hero-tag{font-family:‘Unbounded’;font-size:9px;font-weight:600;color:var(–a2);letter-spacing:2px;opacity:.7}
+.hero-big{font-family:‘Unbounded’;font-size:40px;font-weight:900;line-height:1;margin:8px 0 2px;background:linear-gradient(135deg,#fff 0%,#9ab8f0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:11px;color:var(–t2);margin-bottom:18px}
+.hero-stats{display:flex;gap:8px}
+.hstat{flex:1;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 8px;text-align:center}
+.hstat-val{font-family:‘Unbounded’;font-size:18px;font-weight:700}
+.hstat-lb{font-size:9px;color:var(–t3);margin-top:2px;font-weight:500}
 
-/* WARNING BADGE */
-.warn-badge { background:rgba(239,68,68,0.15); color:var(–red); border-radius:6px; padding:2px 6px; font-size:10px; font-weight:700; margin-left:6px; }
+/* PROGRESS BAR */
+.prog{margin:0 14px 14px;background:var(–s1);border-radius:var(–r);padding:14px;border:1px solid var(–b)}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:10px}
+.prog-title{font-family:‘Unbounded’;font-size:10px;font-weight:600;color:var(–t2);letter-spacing:.5px}
+.prog-val{font-family:‘Unbounded’;font-size:12px;font-weight:700;color:var(–a2)}
+.pbar{height:8px;background:var(–s3);border-radius:99px;overflow:hidden}
+.pfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(–a),var(–green));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.prog-bot{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(–t3)}
 
-/* EXPORT BTN */
-.export-section { padding:16px; }
-.btn-export {
-width:100%; background:var(–surface2); border:1px solid var(–border);
-border-radius:var(–radius-sm); padding:14px;
-font-size:14px; font-weight:600; font-family:‘Geologica’; color:var(–text2);
-cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
-margin-bottom:10px;
-}
-.btn-export:active { background:var(–surface3); }
-.btn-danger {
-background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:var(–red);
-}
+/* SECTION LABEL */
+.sec{font-family:‘Unbounded’;font-size:9px;font-weight:700;color:var(–t3);letter-spacing:1.5px;text-transform:uppercase;padding:0 14px;margin-bottom:9px;margin-top:18px}
 
-/* SCROLL PADDING */
-.scroll-pad { height:80px; }
+/* QUARTER GRID */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px;margin-bottom:4px}
+.qcard{background:var(–s1);border:1px solid var(–b);border-radius:var(–r);padding:14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s,background .12s}
+.qcard:active{transform:scale(.97);background:var(–s2)}
+.qcard-line{position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(–r) var(–r) 0 0}
+.qcard-q{font-family:‘Unbounded’;font-size:9px;font-weight:700;color:var(–t3);letter-spacing:1px;margin-top:2px}
+.qcard-name{font-size:12px;font-weight:600;margin-top:3px}
+.qcard-num{font-family:‘Unbounded’;font-size:26px;font-weight:900;margin-top:10px;line-height:1}
+.qcard-sub{font-size:10px;color:var(–t3);margin-top:2px}
+.qmini{height:3px;background:var(–s3);border-radius:99px;overflow:hidden;margin-top:10px}
+.qmfill{height:100%;border-radius:99px;transition:width 1s}
 
-/* HIGHLIGHT */
-mark { background:rgba(59,130,246,0.3); color:var(–text); border-radius:3px; }
+/* EVENT CARDS */
+.evlist{padding:0 14px;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.evcard{background:var(–s1);border:1px solid var(–b);border-radius:var(–r);padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .12s}
+.evcard:active{background:var(–s2)}
+.evic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.evinfo{flex:1;min-width:0}
+.evname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evmeta{font-size:10px;color:var(–t3);margin-top:2px}
+.evcnt{background:var(–s2);border-radius:8px;padding:4px 9px;font-family:‘Unbounded’;font-size:11px;font-weight:700;flex-shrink:0;color:var(–t2)}
+.evcnt.has{background:rgba(34,211,165,.12);color:var(–green)}
+.ev-arr{color:var(–t3);font-size:16px;flex-shrink:0;margin-left:2px}
+
+/* === SEARCH === */
+.search-box{margin:10px 14px 0;position:relative}
+.search-input{width:100%;background:var(–s1);border:1px solid var(–b);border-radius:var(–r);padding:11px 14px 11px 42px;font-size:15px;font-family:‘Onest’;color:var(–t1);outline:none;-webkit-appearance:none}
+.search-input:focus{border-color:var(–a)}
+.search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(–s3);border:none;color:var(–t2);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* DEPT CHIPS */
+.depts{display:flex;gap:7px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+.depts::-webkit-scrollbar{display:none}
+.dchip{flex-shrink:0;background:var(–s1);border:1px solid var(–b);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:500;cursor:pointer;color:var(–t2);white-space:nowrap;transition:all .12s}
+.dchip.on{background:rgba(79,142,247,.15);border-color:rgba(79,142,247,.3);color:var(–a2)}
+
+/* PEOPLE LIST */
+.plist{padding:10px 14px 0;display:flex;flex-direction:column;gap:6px}
+.prow{background:var(–s1);border:1px solid var(–b);border-radius:var(–r);padding:11px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:background .12s;position:relative}
+.prow:active{background:var(–s2)}
+.prow.has-comment::after{content:‘💬’;position:absolute;top:6px;right:38px;font-size:10px;opacity:.7}
+.pavatar{width:38px;height:38px;border-radius:11px;background:var(–s2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(–t2);flex-shrink:0;font-family:‘Unbounded’}
+.pavatar.mk{background:rgba(79,142,247,.15);color:var(–a2);border:1px solid rgba(79,142,247,.2)}
+.pinfo{flex:1;min-width:0}
+.pfio{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdept{font-size:10px;color:var(–t3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbadge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:‘Unbounded’;font-size:14px;font-weight:700;flex-shrink:0;transition:all .15s}
+.pbadge.b0{background:var(–s2);color:var(–t3)}
+.pbadge.b1{background:rgba(79,142,247,.15);color:var(–a2)}
+.pbadge.b2{background:rgba(34,211,165,.15);color:var(–green)}
+.pbadge.b3{background:rgba(251,191,36,.15);color:var(–yellow)}
+.pbadge.bm{background:rgba(248,113,113,.12);color:var(–red);font-size:11px}
+
+/* === SCORE PICKER SHEET === */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .25s}
+.sheet-overlay.hide{opacity:0;pointer-events:none}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:var(–s1);border-radius:24px 24px 0 0;padding-bottom:calc(var(–pb) + 8px);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sheet-overlay.hide .sheet{transform:translateY(100%)}
+.sheet-handle{width:36px;height:4px;background:var(–b2);border-radius:99px;margin:12px auto 0}
+.sheet-person{padding:14px 20px 12px;border-bottom:1px solid var(–b)}
+.sp-name{font-size:16px;font-weight:700;font-family:‘Unbounded’}
+.sp-dept{font-size:11px;color:var(–t3);margin-top:3px}
+.score-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px 18px}
+.sopt{border-radius:var(–r);padding:14px 10px;cursor:pointer;border:2px solid transparent;text-align:center;transition:all .15s}
+.sopt:active{transform:scale(.96)}
+.sopt-val{font-size:26px;font-weight:900;font-family:‘Unbounded’}
+.sopt-lb{font-size:11px;margin-top:3px;font-weight:500}
+.sopt.s-none{background:rgba(255,255,255,.04);color:var(–t3)}
+.sopt.s1{background:rgba(79,142,247,.1);color:var(–a2)}
+.sopt.s2{background:rgba(34,211,165,.1);color:var(–green)}
+.sopt.s3{background:rgba(251,191,36,.1);color:var(–yellow)}
+.sopt.sm{background:rgba(248,113,113,.08);color:var(–red)}
+.sopt.active{border-color:currentColor;box-shadow:0 0 0 1px currentColor inset}
+
+/* COMMENT FIELD */
+.comment-wrap{padding:0 18px 12px}
+.comment-label{font-size:11px;font-weight:600;color:var(–t3);font-family:‘Unbounded’;letter-spacing:.5px;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.comment-input{width:100%;background:var(–s2);border:1px solid var(–b2);border-radius:var(–rs);padding:10px 13px;font-size:14px;font-family:‘Onest’;color:var(–t1);outline:none;resize:none;-webkit-appearance:none;min-height:70px}
+.comment-input:focus{border-color:var(–a)}
+.comment-hint{font-size:10px;color:var(–t3);margin-top:4px}
+
+/* SAVE/CANCEL */
+.sheet-actions{display:flex;gap:9px;padding:0 18px}
+.btn-save{flex:1;background:var(–g);border:none;border-radius:var(–rs);padding:13px;font-size:14px;font-weight:700;font-family:‘Onest’;color:#fff;cursor:pointer}
+.btn-cancel{background:var(–s2);border:none;border-radius:var(–rs);padding:13px 18px;font-size:14px;font-weight:600;font-family:‘Onest’;color:var(–t2);cursor:pointer}
+
+/* === MODALS === */
+.modal-over{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;transition:opacity .2s}
+.modal-over.hide{opacity:0;pointer-events:none}
+.modal{width:100%;background:var(–s1);border-radius:24px 24px 0 0;padding:0 18px calc(var(–pb) + 16px);max-height:85vh;overflow-y:auto;transform:translateY(0);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.modal-over.hide .modal{transform:translateY(100%)}
+.modal-title{font-family:‘Unbounded’;font-size:16px;font-weight:700;padding:20px 0 14px;border-bottom:1px solid var(–b);margin-bottom:16px}
+.flabel{font-size:10px;font-weight:700;color:var(–t3);letter-spacing:1px;text-transform:uppercase;font-family:‘Unbounded’;display:block;margin-bottom:6px}
+.finput{width:100%;background:var(–s2);border:1px solid var(–b);border-radius:var(–rs);padding:12px 13px;font-size:15px;font-family:‘Onest’;color:var(–t1);outline:none;-webkit-appearance:none;margin-bottom:14px}
+.finput:focus{border-color:var(–a)}
+.fselect{width:100%;background:var(–s2);border:1px solid var(–b);border-radius:var(–rs);padding:12px 13px;font-size:14px;font-family:‘Onest’;color:var(–t1);outline:none;-webkit-appearance:none;margin-bottom:14px}
+.btn-primary{width:100%;background:var(–g);border:none;border-radius:var(–rs);padding:14px;font-size:15px;font-weight:700;font-family:‘Onest’;color:#fff;cursor:pointer;margin-top:4px}
+.btn-primary:active{opacity:.85}
+.btn-danger{width:100%;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);border-radius:var(–rs);padding:13px;font-size:14px;font-weight:600;font-family:‘Onest’;color:var(–red);cursor:pointer;margin-top:8px}
+.btn-secondary{width:100%;background:var(–s2);border:1px solid var(–b);border-radius:var(–rs);padding:13px;font-size:14px;font-weight:600;font-family:‘Onest’;color:var(–t2);cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px}
+.stat-card{background:var(–s1);border:1px solid var(–b);border-radius:var(–r);padding:16px}
+.stat-val{font-family:‘Unbounded’;font-size:30px;font-weight:900;line-height:1}
+.stat-lb{font-size:11px;color:var(–t3);margin-top:5px}
+.top-item{display:flex;align-items:center;gap:11px;padding:10px 14px;border-bottom:1px solid var(–b)}
+.top-rank{width:26px;font-family:‘Unbounded’;font-size:13px;font-weight:700;color:var(–t3);text-align:center;flex-shrink:0}
+.top-rank.g1{color:#fbbf24}
+.top-rank.g2{color:#94a3b8}
+.top-rank.g3{color:#d97706}
+.top-info{flex:1;min-width:0}
+.top-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-dept{font-size:10px;color:var(–t3)}
+.top-score{font-family:‘Unbounded’;font-size:20px;font-weight:700;color:var(–green)}
+
+/* EXPORT SECTION */
+.export-sec{padding:14px}
+
+/* WARN BADGE */
+.warn{background:rgba(251,191,36,.15);color:var(–yellow);border-radius:5px;padding:1px 5px;font-size:9px;font-weight:700;font-family:‘Unbounded’;margin-left:5px;letter-spacing:.3px}
+
+/* EMPTY */
+.empty{text-align:center;padding:50px 20px;color:var(–t3)}
+.empty-ic{font-size:44px;margin-bottom:12px}
+.empty-tx{font-size:14px}
+
+/* ADD MORE LINK */
+.see-more{text-align:center;padding:10px;font-size:12px;color:var(–a2);cursor:pointer;font-weight:600}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(var(–pb) + 80px);left:50%;transform:translateX(-50%) translateY(16px);background:rgba(20,30,50,.95);backdrop-filter:blur(12px);border:1px solid var(–b2);border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600;white-space:nowrap;z-index:500;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* PIN SCREEN */
-.pin-dot {
-width:16px; height:16px; border-radius:50%;
-background:var(–surface3); border:2px solid var(–border);
-transition:all .2s cubic-bezier(.4,0,.2,1);
-}
-.pin-dot.filled { background:var(–accent); border-color:var(–accent); transform:scale(1.1); }
-.pin-dot.error { background:var(–red); border-color:var(–red); }
-.pin-dot.success { background:var(–green); border-color:var(–green); }
+.pin-scr{background:var(–bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px}
+.pin-logo{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,#1a3a6e,#2563eb);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 20px 50px rgba(37,99,235,.3)}
+.pin-title{font-family:‘Unbounded’;font-size:22px;font-weight:700;text-align:center;margin-bottom:4px}
+.pin-sub{font-size:12px;color:var(–t3);text-align:center;margin-bottom:8px}
+.pin-greet{font-size:14px;color:var(–t2);text-align:center;min-height:20px;margin-bottom:26px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin-bottom:10px}
+.pdot{width:14px;height:14px;border-radius:50%;background:var(–s3);border:2px solid var(–b2);transition:all .2s}
+.pdot.on{background:var(–a);border-color:var(–a);transform:scale(1.1)}
+.pdot.ok{background:var(–green);border-color:var(–green)}
+.pdot.err{background:var(–red);border-color:var(–red)}
+.pin-err{font-size:12px;color:var(–red);font-weight:600;text-align:center;min-height:18px;margin:8px 0 12px;transition:opacity .3s}
+.pin-pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;max-width:260px;width:100%;margin:0 auto}
+.pkey{background:var(–s1);border:1px solid var(–b);border-radius:var(–r);height:62px;font-size:24px;font-weight:600;font-family:‘Onest’;color:var(–t1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .1s;-webkit-tap-highlight-color:transparent}
+.pkey:active{background:var(–s3);transform:scale(.94)}
+.pkey.del{font-size:18px;color:var(–t2)}
+.pin-footer{margin-top:26px;font-size:10px;color:var(–t3);text-align:center;font-family:‘Unbounded’;letter-spacing:.5px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .4s}
 
-.pin-btn {
-background:var(–surface); border:1px solid var(–border);
-border-radius:var(–radius); padding:0; height:64px;
-font-size:24px; font-weight:600; font-family:‘Geologica’;
-color:var(–text); cursor:pointer;
-transition:all .1s; -webkit-tap-highlight-color:transparent;
-display:flex; align-items:center; justify-content:center;
-}
-.pin-btn:active { background:var(–surface2); transform:scale(0.94); }
-.pin-del { font-size:20px; color:var(–text2); }
+/* PERSON DETAIL MODAL */
+.person-modal-avatar{width:64px;height:64px;border-radius:18px;background:var(–s3);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-family:‘Unbounded’;color:var(–t2);margin-bottom:14px}
+.person-modal-avatar.mk{background:rgba(79,142,247,.15);color:var(–a2);border:1px solid rgba(79,142,247,.2)}
+.tag-mk{display:inline-flex;align-items:center;gap:4px;background:rgba(79,142,247,.15);color:var(–a2);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;border:1px solid rgba(79,142,247,.2);margin-bottom:12px}
 
-@keyframes shake {
-0%,100%{transform:translateX(0)}
-20%{transform:translateX(-8px)}
-40%{transform:translateX(8px)}
-60%{transform:translateX(-5px)}
-80%{transform:translateX(5px)}
-}
-.shake { animation:shake 0.4s ease; }
+/* EVENT HISTORY IN PERSON */
+.ev-history-item{background:var(–s2);border-radius:var(–rs);padding:10px 12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.evh-badge{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:‘Unbounded’;font-size:13px;font-weight:700;flex-shrink:0}
+.evh-info{flex:1;min-width:0}
+.evh-name{font-size:12px;font-weight:600}
+.evh-comment{font-size:11px;color:var(–t3);margin-top:3px;font-style:italic}
 
+/* SCORE DISTRIBUTION BAR */
+.dist-bar{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;margin-top:8px}
+.dist-seg{height:100%;border-radius:99px;transition:flex .5s}
 </style>
+
 </head>
 <body>
 
-<!-- ========== SCREEN: LOGIN ========== -->
+<!-- ===== PIN ===== -->
 
-<div class="screen" id="screen-login" style="justify-content:center;align-items:center;background:var(--bg);">
-  <div style="width:100%;max-width:340px;padding:32px 24px;text-align:center;">
-
-```
-<!-- Логотип -->
-<div style="width:80px;height:80px;background:linear-gradient(135deg,#1e3a5f,#2e75b6);border-radius:24px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 20px 60px rgba(30,58,95,0.5);">⚡</div>
-
-<div style="font-size:24px;font-weight:800;margin-bottom:4px;">МК СМР</div>
-<div style="font-size:13px;color:var(--text3);margin-bottom:32px;">Правохеттинское ЛПУМГ · 2026</div>
-
-<!-- Приветствие -->
-<div id="login-greeting" style="font-size:15px;color:var(--text2);margin-bottom:20px;min-height:22px;"></div>
-
-<!-- PIN дисплей -->
-<div style="display:flex;justify-content:center;gap:12px;margin-bottom:28px;" id="pin-dots">
-  <div class="pin-dot" id="dot-0"></div>
-  <div class="pin-dot" id="dot-1"></div>
-  <div class="pin-dot" id="dot-2"></div>
-  <div class="pin-dot" id="dot-3"></div>
-</div>
-
-<!-- Ошибка -->
-<div id="login-error" style="color:var(--red);font-size:13px;font-weight:600;min-height:20px;margin-bottom:16px;transition:opacity .3s;opacity:0;"></div>
-
-<!-- Цифровая клавиатура -->
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:280px;margin:0 auto;">
-  <button class="pin-btn" onclick="pinPress('1')">1</button>
-  <button class="pin-btn" onclick="pinPress('2')">2</button>
-  <button class="pin-btn" onclick="pinPress('3')">3</button>
-  <button class="pin-btn" onclick="pinPress('4')">4</button>
-  <button class="pin-btn" onclick="pinPress('5')">5</button>
-  <button class="pin-btn" onclick="pinPress('6')">6</button>
-  <button class="pin-btn" onclick="pinPress('7')">7</button>
-  <button class="pin-btn" onclick="pinPress('8')">8</button>
-  <button class="pin-btn" onclick="pinPress('9')">9</button>
-  <div></div>
-  <button class="pin-btn" onclick="pinPress('0')">0</button>
-  <button class="pin-btn pin-del" onclick="pinDel()">⌫</button>
-</div>
-
-<div style="margin-top:28px;font-size:11px;color:var(--text3);">МК СМР Правохеттинское ЛПУМГ</div>
-```
-
+<div class="scr pin-scr" id="scr-pin">
+  <div class="pin-logo">⚡</div>
+  <div class="pin-title">МК СМР</div>
+  <div class="pin-sub">Правохеттинское ЛПУМГ · 2026</div>
+  <div class="pin-greet" id="pin-greet"></div>
+  <div class="pin-dots">
+    <div class="pdot" id="pd0"></div><div class="pdot" id="pd1"></div>
+    <div class="pdot" id="pd2"></div><div class="pdot" id="pd3"></div>
   </div>
+  <div class="pin-err" id="pin-err" style="opacity:0"></div>
+  <div class="pin-pad">
+    <div class="pkey" onclick="pk('1')">1</div><div class="pkey" onclick="pk('2')">2</div><div class="pkey" onclick="pk('3')">3</div>
+    <div class="pkey" onclick="pk('4')">4</div><div class="pkey" onclick="pk('5')">5</div><div class="pkey" onclick="pk('6')">6</div>
+    <div class="pkey" onclick="pk('7')">7</div><div class="pkey" onclick="pk('8')">8</div><div class="pkey" onclick="pk('9')">9</div>
+    <div></div><div class="pkey" onclick="pk('0')">0</div><div class="pkey del" onclick="pdel()">⌫</div>
+  </div>
+  <div class="pin-footer">МК СМР · Правохеттинское ЛПУМГ</div>
 </div>
 
-<!-- ========== SCREEN: HOME ========== -->
+<!-- ===== HOME ===== -->
 
-<div class="screen" id="screen-home">
-  <div class="header">
-    <div class="header-title">
-      <h1>МК СМР</h1>
-      <p>Правохеттинское ЛПУМГ · 2026</p>
-    </div>
-    <button class="header-action" onclick="showModal('modal-create-event')" title="Добавить мероприятие">＋</button>
+<div class="scr out" id="scr-home">
+  <div class="hdr">
+    <div class="hdr-mid"><h1>МК СМР 2026</h1><p id="home-sub">Правохеттинское ЛПУМГ</p></div>
+    <div class="btn-hdr accent" onclick="showModal('mod-new-ev')">＋ Событие</div>
   </div>
-  <div class="content">
-    <div class="home-hero">
-      <div class="home-hero-label">Вовлечённость 2026</div>
-      <div class="home-hero-title" id="hero-title">0 из 178</div>
-      <div class="home-hero-sub">Молодых работников вовлечено</div>
+  <div class="scroll">
+    <div class="hero-card">
+      <div class="hero-tag">ВОВЛЕЧЁННОСТЬ 2026</div>
+      <div class="hero-big" id="h-num">0 из 178</div>
+      <div class="hero-sub">молодых работников вовлечено в год</div>
       <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-val blue" id="hero-pct">0%</div>
-          <div class="hero-stat-label">Факт</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-val yellow">85%</div>
-          <div class="hero-stat-label">Цель</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-val green" id="hero-need">152</div>
-          <div class="hero-stat-label">Нужно чел.</div>
-        </div>
+        <div class="hstat"><div class="hstat-val" style="color:var(--a2)" id="h-pct">0%</div><div class="hstat-lb">Факт</div></div>
+        <div class="hstat"><div class="hstat-val" style="color:var(--yellow)">85%</div><div class="hstat-lb">Цель</div></div>
+        <div class="hstat"><div class="hstat-val" style="color:var(--green)" id="h-need">152</div><div class="hstat-lb">До цели</div></div>
       </div>
     </div>
-
-```
-<div class="progress-section">
-  <div class="progress-header">
-    <span class="progress-title">Прогресс к цели 85%</span>
-    <span class="progress-pct" id="progress-pct-text">0%</span>
-  </div>
-  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-  <div class="progress-target">Цель: 152 чел.</div>
-</div>
-
-<div class="section-title">По кварталам</div>
-<div class="quarters-grid" id="quarters-grid"></div>
-
-<div class="section-title">Мероприятия — выберите квартал</div>
-<div class="events-list" id="home-events-list"></div>
-<div class="scroll-pad"></div>
-```
-
+    <div class="prog">
+      <div class="prog-top"><span class="prog-title">ПРОГРЕСС К ЦЕЛИ</span><span class="prog-val" id="pp-val">0%</span></div>
+      <div class="pbar"><div class="pfill" id="pp-fill" style="width:0%"></div></div>
+      <div class="prog-bot"><span>0</span><span>Цель: 152 чел.</span><span>178</span></div>
+    </div>
+    <div class="sec">ПО КВАРТАЛАМ</div>
+    <div class="qgrid" id="qgrid"></div>
+    <div class="sec" style="margin-top:14px">МЕРОПРИЯТИЯ</div>
+    <div class="evlist" id="home-evlist"></div>
+    <div style="height:10px"></div>
   </div>
 </div>
 
-<!-- ========== SCREEN: QUARTER ========== -->
+<!-- ===== QUARTER ===== -->
 
-<div class="screen hidden" id="screen-quarter">
-  <div class="header">
-    <button class="header-back" onclick="goBack()">‹</button>
-    <div class="header-title">
-      <h1 id="q-screen-title">Q1</h1>
-      <p id="q-screen-sub">Январь–Март</p>
-    </div>
+<div class="scr out" id="scr-quarter">
+  <div class="hdr">
+    <div class="btn-back" onclick="goBack()">‹</div>
+    <div class="hdr-mid"><h1 id="q-title">Q1</h1><p id="q-sub">вовлечено 0 чел.</p></div>
+    <div class="btn-hdr" onclick="openNewEvForQ()">＋</div>
   </div>
-  <div class="content">
-    <div class="events-list" id="q-events-list"></div>
-    <div class="scroll-pad"></div>
+  <div class="scroll">
+    <div class="evlist" id="q-evlist"></div>
+    <div style="height:10px"></div>
   </div>
 </div>
 
-<!-- ========== SCREEN: EVENT ========== -->
+<!-- ===== EVENT ===== -->
 
-<div class="screen hidden" id="screen-event">
-  <div class="header">
-    <button class="header-back" onclick="goBack()">‹</button>
-    <div class="header-title">
-      <h1 id="ev-screen-title">Мероприятие</h1>
-      <p id="ev-screen-sub">0 отмечено</p>
-    </div>
-    <button class="header-action" style="background:var(--green);font-size:13px;width:auto;padding:0 10px;" onclick="markAllMK()" title="Отметить всех МК">МК ✓</button>
+<div class="scr out" id="scr-event">
+  <div class="hdr">
+    <div class="btn-back" onclick="goBack()">‹</div>
+    <div class="hdr-mid"><h1 id="ev-title">Мероприятие</h1><p id="ev-sub">0 отмечено</p></div>
+    <div class="btn-hdr green" onclick="markMK()" title="Отметить всех МК">МК ✓</div>
   </div>
-  <div style="position:sticky;top:0;z-index:5;background:var(--bg);">
-    <div class="search-wrap" style="padding-bottom:0;">
-      <div style="position:relative;">
-        <span class="search-icon">🔍</span>
-        <input class="search-box" type="search" placeholder="Поиск по фамилии..." id="people-search" oninput="filterPeople()" autocomplete="off" autocorrect="off" spellcheck="false">
-      </div>
+  <div style="position:sticky;top:0;z-index:5;background:var(--bg)">
+    <div class="search-box">
+      <span class="search-ic">🔍</span>
+      <input class="search-input" id="psearch" type="search" placeholder="Поиск по фамилии..." oninput="filterPeople()" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="search-clear" id="search-clear-btn" onclick="clearSearch()" style="display:none">×</button>
     </div>
-    <div class="search-filter" id="dept-filter"></div>
-    <div style="height:10px;"></div>
+    <div class="depts" id="depts"></div>
+    <div style="height:8px"></div>
   </div>
-  <div class="content" style="overflow-y:auto;">
-    <div class="people-list" id="people-list"></div>
-    <div class="scroll-pad"></div>
+  <div class="scroll" style="padding-bottom:calc(var(--pb) + 72px)">
+    <div class="plist" id="plist"></div>
   </div>
 </div>
 
-<!-- ========== SCREEN: STATS ========== -->
+<!-- ===== STATS ===== -->
 
-<div class="screen hidden" id="screen-stats">
-  <div class="header">
-    <div class="header-title">
-      <h1>Статистика</h1>
-      <p>Итоги вовлечённости</p>
-    </div>
+<div class="scr out" id="scr-stats">
+  <div class="hdr">
+    <div class="hdr-mid"><h1>Статистика</h1><p>Итоги вовлечённости 2026</p></div>
   </div>
-  <div class="content">
-    <div class="stats-grid" id="stats-grid"></div>
-    <div class="section-title" style="margin-top:8px;">Топ активных участников</div>
-    <div class="top-list" id="top-list"></div>
-    <div class="export-section">
-      <div class="section-title" style="padding:0;margin-bottom:12px;">Данные</div>
-      <button class="btn-export" onclick="exportExcel()">📊 &nbsp;Скачать Excel (вовлечённость)</button>
-      <button class="btn-export" onclick="exportJSON()">💾 &nbsp;Сохранить резервную копию</button>
-      <button class="btn-export" onclick="importJSON()">📂 &nbsp;Восстановить из копии</button>
-      <input type="file" id="import-file" style="display:none" accept=".json" onchange="doImport(event)">
-      <button class="btn-export btn-danger" onclick="confirmReset()">🗑 &nbsp;Сбросить все данные</button>
+  <div class="scroll">
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="sec" style="margin-top:4px">ТОП АКТИВНЫХ</div>
+    <div id="top-list"></div>
+    <div class="sec" style="margin-top:14px">РАСПРЕДЕЛЕНИЕ ОЦЕНОК</div>
+    <div style="padding:0 14px 14px" id="score-dist"></div>
+    <div class="export-sec">
+      <div class="sec" style="padding:0;margin-bottom:12px">ЭКСПОРТ ДАННЫХ</div>
+      <button class="btn-secondary" onclick="exportCSV()">📊 Скачать CSV (вовлечённость)</button>
+      <button class="btn-secondary" onclick="exportCSVComments()">💬 Скачать CSV (с комментариями)</button>
+      <button class="btn-secondary" onclick="exportJSON()">💾 Резервная копия JSON</button>
+      <button class="btn-secondary" onclick="importJSON()"><span>📂</span> Восстановить из копии</button>
+      <input type="file" id="imp-file" style="display:none" accept=".json" onchange="doImport(event)">
+      <button class="btn-danger" onclick="confirmReset()">🗑 Сбросить все данные</button>
     </div>
-    <div class="scroll-pad"></div>
+    <div style="height:10px"></div>
   </div>
 </div>
 
-<!-- ========== BOTTOM NAV ========== -->
+<!-- ===== PEOPLE ===== -->
 
-<div class="bottom-nav">
-  <div class="nav-btn active" id="nav-home" onclick="showScreen('home')">
-    <div class="nav-icon">🏠</div>
-    <div class="nav-label">Главная</div>
+<div class="scr out" id="scr-people">
+  <div class="hdr">
+    <div class="hdr-mid"><h1>Люди</h1><p id="ppl-sub">178 молодых работников</p></div>
+    <div class="btn-hdr accent" onclick="showModal('mod-add-person')">＋</div>
   </div>
-  <div class="nav-btn" id="nav-stats" onclick="showScreen('stats')">
-    <div class="nav-icon">📊</div>
-    <div class="nav-label">Статистика</div>
+  <div style="position:sticky;top:0;z-index:5;background:var(--bg)">
+    <div class="search-box">
+      <span class="search-ic">🔍</span>
+      <input class="search-input" id="ppl-search" type="search" placeholder="Поиск..." oninput="filterAllPeople()" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="depts" id="ppl-depts"></div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="scroll">
+    <div class="plist" id="ppl-list"></div>
   </div>
 </div>
 
-<!-- ========== SCORE PICKER ========== -->
+<!-- BOTTOM NAV -->
 
-<div class="score-picker-overlay hidden" id="score-picker-overlay" onclick="closePicker(event)">
-  <div class="score-picker">
-    <div class="picker-handle"></div>
-    <div class="picker-person">
-      <div class="picker-person-name" id="picker-name"></div>
-      <div class="picker-person-dept" id="picker-dept"></div>
+<div class="bnav" id="bnav">
+  <div class="nb on" id="nb-home" onclick="goScreen('home')"><div class="nb-ic">🏠</div><div class="nb-lb">Главная</div></div>
+  <div class="nb" id="nb-people" onclick="goScreen('people')"><div class="nb-ic">👥</div><div class="nb-lb">Люди</div></div>
+  <div class="nb" id="nb-stats" onclick="goScreen('stats')"><div class="nb-ic">📊</div><div class="nb-lb">Итоги</div></div>
+</div>
+
+<!-- SCORE PICKER SHEET -->
+
+<div class="sheet-overlay hide" id="picker-overlay" onclick="closePicker(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-person">
+      <div class="sp-name" id="sp-name"></div>
+      <div class="sp-dept" id="sp-dept"></div>
     </div>
-    <div class="picker-options">
-      <div class="picker-opt opt-none" onclick="setScore(null)">
-        <div class="picker-opt-score">—</div>
-        <div class="picker-opt-label">Не участвовал</div>
-      </div>
-      <div class="picker-opt opt-1" onclick="setScore(1)">
-        <div class="picker-opt-score">1</div>
-        <div class="picker-opt-label">Пришёл</div>
-      </div>
-      <div class="picker-opt opt-2" onclick="setScore(2)">
-        <div class="picker-opt-score">2</div>
-        <div class="picker-opt-label">Активно участвовал</div>
-      </div>
-      <div class="picker-opt opt-3" onclick="setScore(3)">
-        <div class="picker-opt-score">3</div>
-        <div class="picker-opt-label">Организовывал</div>
-      </div>
-      <div class="picker-opt opt-m1" onclick="setScore(-1)">
-        <div class="picker-opt-score">−1</div>
-        <div class="picker-opt-label">Отказался</div>
-      </div>
+    <div class="score-opts">
+      <div class="sopt s-none" id="so-none" onclick="selScore(null)"><div class="sopt-val" style="font-size:20px">—</div><div class="sopt-lb">Не участвовал</div></div>
+      <div class="sopt s1" id="so-1" onclick="selScore(1)"><div class="sopt-val">1</div><div class="sopt-lb">Пришёл</div></div>
+      <div class="sopt s2" id="so-2" onclick="selScore(2)"><div class="sopt-val">2</div><div class="sopt-lb">Активно участвовал</div></div>
+      <div class="sopt s3" id="so-3" onclick="selScore(3)"><div class="sopt-val">3</div><div class="sopt-lb">Организовывал</div></div>
+      <div class="sopt sm" id="so-m" onclick="selScore(-1)" style="grid-column:span 2"><div class="sopt-val" style="font-size:18px">−1</div><div class="sopt-lb">Отказался / не пришёл</div></div>
     </div>
-    <button class="picker-cancel" onclick="closePicker()">Отмена</button>
+    <div class="comment-wrap">
+      <div class="comment-label">💬 Комментарий <span style="color:var(--t3);font-size:9px;font-weight:400;font-family:'Onest'">(необязательно)</span></div>
+      <textarea class="comment-input" id="comment-input" placeholder="Что делал человек? Чем отличился? Любые заметки..."></textarea>
+      <div class="comment-hint">Например: пел на сцене, помогал с оформлением, привёл коллег</div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-cancel" onclick="closePicker()">Отмена</button>
+      <button class="btn-save" onclick="saveScore()">Сохранить</button>
+    </div>
   </div>
 </div>
 
-<!-- ========== CREATE EVENT MODAL ========== -->
+<!-- PERSON DETAIL MODAL -->
 
-<div class="modal-overlay hidden" id="modal-create-event" onclick="closeModal(event)">
+<div class="modal-over hide" id="mod-person-detail" onclick="closeModal(event)">
+  <div class="modal">
+    <div id="person-detail-content"></div>
+  </div>
+</div>
+
+<!-- NEW EVENT MODAL -->
+
+<div class="modal-over hide" id="mod-new-ev" onclick="closeModal(event)">
   <div class="modal">
     <div class="modal-title">Новое мероприятие</div>
-    <label class="form-label">Название мероприятия</label>
-    <input class="form-input" type="text" id="new-ev-name" placeholder="Например: День молодёжи">
-    <label class="form-label">Дата проведения</label>
-    <input class="form-input" type="date" id="new-ev-date">
-    <label class="form-label">Квартал</label>
-    <select class="form-select" id="new-ev-quarter">
+    <label class="flabel">Название</label>
+    <input class="finput" id="ne-name" type="text" placeholder="Название мероприятия">
+    <label class="flabel">Дата</label>
+    <input class="finput" id="ne-date" type="date">
+    <label class="flabel">Квартал</label>
+    <select class="fselect" id="ne-q">
       <option value="Q1">Q1 — Январь–Март</option>
       <option value="Q2">Q2 — Апрель–Июнь</option>
       <option value="Q3">Q3 — Июль–Сентябрь</option>
       <option value="Q4">Q4 — Октябрь–Декабрь</option>
     </select>
-    <label class="form-label">Направление</label>
-    <select class="form-select" id="new-ev-direction">
-      <option value="Культурно-спортивное">Культурно-спортивное</option>
-      <option value="Общественно-социальное">Общественно-социальное</option>
-      <option value="Производственно-научное">Производственно-научное</option>
-      <option value="Информационное">Информационное</option>
-      <option value="Организационное">Организационное</option>
+    <label class="flabel">Направление</label>
+    <select class="fselect" id="ne-dir">
+      <option>Культурно-спортивное</option>
+      <option>Общественно-социальное</option>
+      <option>Производственно-научное</option>
+      <option>Информационное</option>
+      <option>Организационное</option>
     </select>
-    <label class="form-label">Ответственный</label>
-    <input class="form-input" type="text" id="new-ev-resp" placeholder="Фамилия И.О.">
+    <label class="flabel">Ответственный</label>
+    <input class="finput" id="ne-resp" type="text" placeholder="Фамилия И.О.">
     <button class="btn-primary" onclick="createEvent()">Создать мероприятие</button>
-    <div style="height:10px;"></div>
+    <div style="height:8px"></div>
   </div>
 </div>
 
-<!-- TOAST -->
+<!-- ADD PERSON MODAL -->
+
+<div class="modal-over hide" id="mod-add-person" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-title" id="add-person-title">Добавить человека</div>
+    <label class="flabel">ФИО</label>
+    <input class="finput" id="ap-fio" type="text" placeholder="Фамилия Имя Отчество">
+    <label class="flabel">Отдел / Служба</label>
+    <input class="finput" id="ap-dept" type="text" placeholder="Компрессорные станции">
+    <label class="flabel">Должность</label>
+    <input class="finput" id="ap-pos" type="text" placeholder="Машинист ТК 4р">
+    <input type="hidden" id="ap-edit-id">
+    <button class="btn-primary" onclick="savePerson()">Сохранить</button>
+    <div style="height:8px"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -638,672 +478,605 @@ display:flex; align-items:center; justify-content:center;
 // ============================================================
 // ДАННЫЕ
 // ============================================================
-const PEOPLE = [{"id":1,"fio":"Сигалин Игорь Юрьевич","dept":"Компрессорные станции","position":"Машинист ТК 6р КС 2,3"},{"id":2,"fio":"Поляков Владимир Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":3,"fio":"Гнипа Евгений Юрьевич","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 1 категории КС 1,6"},{"id":4,"fio":"Лоб Владимир Юрьевич","dept":"Служба связи","position":"Электромеханик связи"},{"id":5,"fio":"Хаертдинов Ильнур Раисович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":6,"fio":"Баканов Дмитрий Владимирович","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 1 категории КС 9,10"},{"id":7,"fio":"Сабиров Руслан Фуатович","dept":"Линейно-эксплуатационная служба","position":"Мастер"},{"id":8,"fio":"Зыков Андрей Владимирович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":9,"fio":"Смирнов Владислав Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":10,"fio":"Тимершаехов Зельфир Зуфатович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":11,"fio":"Юровских Николай Викторович","dept":"Ремонтно-эксплуатационный пункт","position":"Электрогазосварщик 6 разряд"},{"id":12,"fio":"Фаизов Флоред Нагимович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":13,"fio":"Ильин Вадим Александрович","dept":"Группа по ОТ и ПБ","position":"Заместитель главного инженера по ОТ"},{"id":14,"fio":"Ивашков Савелий Игоревич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":15,"fio":"Пятковский Илья Леонидович","dept":"Служба защиты от коррозии","position":"Инженер по ЭХЗ 2 категории"},{"id":16,"fio":"Авраменко Ирина Игоревна","dept":"Диспетчерская служба","position":"Оператор диспетчерской службы"},{"id":17,"fio":"Бутина Алена Игоревна","dept":"Общежития","position":"Дворник 1 разряд"},{"id":18,"fio":"Сабирова Анна Валерьевна","dept":"Группа по техническому обслуживанию","position":"Уборщик производственных помещений"},{"id":19,"fio":"Гулиев Нусрет Габиль оглы","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":20,"fio":"Демьянов Игорь Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Инженер"},{"id":21,"fio":"Дубровин Дмитрий Васильевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":22,"fio":"Шарикова Дарья Анатольевна","dept":"Участок по ТОиР оборудования электроснаб","position":"Аккумуляторщик 3 разряд"},{"id":23,"fio":"Иванов Евгений Сергеевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":24,"fio":"Кадырова Екатерина Викторовна","dept":"Группа метрологического обеспечения","position":"Инженер по метрологии"},{"id":25,"fio":"Калмыков Александр Алексеевич","dept":"Группа по ремонту","position":"Кровельщик по стальным кровлям 4 разряд"},{"id":26,"fio":"Куртеева Дарья Алексеевна","dept":"Группа по ремонту","position":"Рабочий по компл обслуж и ремонту зданий"},{"id":27,"fio":"Луценко Иван Викторович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10 2 категория"},{"id":28,"fio":"Макин Александр Викторович","dept":"Линейно-эксплуатационная служба","position":"Инженер"},{"id":29,"fio":"Макина Марина Александровна","dept":"Компрессорные станции","position":"Регенераторщик отр масла 3 разряд КС 7,8"},{"id":30,"fio":"Мартынов Максим Вячеславович","dept":"Служба связи","position":"Электромонтер по обслуживанию ЭУ 5 разряд"},{"id":31,"fio":"Мацкевич Татьяна Николаевна","dept":"Правохеттинское ЛПУ МГ","position":"Секретарь руководителя"},{"id":32,"fio":"Оселедец Дарья Анатольевна","dept":"Общежитие вахтового персонала","position":"Машинист по стирке и ремонту СО 2 разряд"},{"id":33,"fio":"Петров Андрей Николаевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 9,10"},{"id":34,"fio":"Сазонов Алексей Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":35,"fio":"Сивирян Михаил Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 2,3"},{"id":36,"fio":"Соколов Роман Николаевич","dept":"Группа управления энергоресурсами","position":"Инженер"},{"id":37,"fio":"Цаплин Виталий Эдуардович","dept":"Служба связи","position":"Старший электромеханик связи"},{"id":38,"fio":"Изотова Маргарита Александровна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":39,"fio":"Игнатьев Дмитрий Сергеевич","dept":"Электростанция собственных нужд","position":"Машинист ГТУ 4 разряд"},{"id":40,"fio":"Ловягин Андрей Николаевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 7,8"},{"id":41,"fio":"Светличников Алексей Сергеевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 5 разряд"},{"id":42,"fio":"Соколова Светлана Витальевна","dept":"Группа управления энергоресурсами","position":"Техник 2 категории"},{"id":43,"fio":"Нежинский Олег Витальевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":44,"fio":"Авраменко Кирилл Вячеславович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":45,"fio":"Жанжаров Вадим Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 4 разряд КС 9,10"},{"id":46,"fio":"Сабиров Вадим Фуатович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":47,"fio":"Волков Александр Витальевич","dept":"Линейно-эксплуатационная служба","position":"Начальник службы"},{"id":48,"fio":"Богомол Илья Владимирович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 4 разряд"},{"id":49,"fio":"Берлизов Алексей Евгеньевич","dept":"Служба связи","position":"Электромонтер СОТС 5 разряд"},{"id":50,"fio":"Демьянова Марина Юрьевна","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":51,"fio":"Шестаков Сергей Васильевич","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 2 категории КС 7,8"},{"id":52,"fio":"Зозуля Максим Сергеевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 5 разряд"},{"id":53,"fio":"Дейнекин Константин Олегович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 4,5"},{"id":54,"fio":"Чарушников Дмитрий Анатольевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 2,3"},{"id":55,"fio":"Сенновский Семён Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":56,"fio":"Заречный Андрей Владимирович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 9,10"},{"id":57,"fio":"Павленко Антон Александрович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 7,8"},{"id":58,"fio":"Полунин Виталий Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":59,"fio":"Рукавишников Владислав Михайлович","dept":"Служба связи","position":"Электромеханик связи"},{"id":60,"fio":"Кожевников Александр Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 5 разряд"},{"id":61,"fio":"Родионов Андрей Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":62,"fio":"Шарипова Дарья Андреевна","dept":"Служба защиты от коррозии","position":"Техник 2 категории"},{"id":63,"fio":"Белохотюк Сергей Игоревич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 4,5"},{"id":64,"fio":"Попова Ксения Александровна","dept":"КСК","position":"Руководитель коллектива"},{"id":65,"fio":"Амани Рустам Мирвайс","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":66,"fio":"Ломов Владислав Петрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":67,"fio":"Тимофеева Лариса Юрьевна","dept":"Общежитие вахтового персонала","position":"Машинист по стирке и ремонту СО 2 разряд"},{"id":68,"fio":"Казачкова Александра Васильевна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 3 разряд"},{"id":69,"fio":"Каскинов Айдар Раифович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":70,"fio":"Ниязов Надир Талипович","dept":"Компрессорные станции","position":""},{"id":71,"fio":"Каскинова Дарья Сергеевна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":72,"fio":"Носалёв Виталий Николаевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10"},{"id":73,"fio":"Рябников Олег Сергеевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 2,3"},{"id":74,"fio":"Гаркуша Никита Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":75,"fio":"Баткаев Евгений Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":76,"fio":"Медведев Дмитрий Алексеевич","dept":"Автотракторное хозяйство","position":"Механик"},{"id":77,"fio":"Кондратов Дмитрий Андреевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":78,"fio":"Спицин Кирилл Юрьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":79,"fio":"Вареников Родион Дмитриевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":80,"fio":"Мухин Вадим Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":81,"fio":"Фомин Андрей Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":82,"fio":"Екимов Дмитрий Вадимович","dept":"Электростанция собственных нужд","position":"Машинист ГТУ 4 разряд"},{"id":83,"fio":"Рогов Алексей Алексеевич","dept":"Ремонтно-эксплуатационный пункт","position":"Монтажник ТТ 5 разряд"},{"id":84,"fio":"Абишов Даниар Булатович","dept":"Служба защиты от коррозии","position":"Электромонтер по РиОЭО 4 разряд"},{"id":85,"fio":"Ляхнович Александр Геннадьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":86,"fio":"Сидоров Антон Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":87,"fio":"Савченко Ростислав Романович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 4,5"},{"id":88,"fio":"Минина Виктория Евгеньевна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":89,"fio":"Колядин Дмитрий Владимирович","dept":"Компрессорные станции","position":""},{"id":90,"fio":"Гурин Михаил Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":91,"fio":"Исаев Евгений Сергеевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":92,"fio":"Плюхина Анастасия Эдуардовна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 4 разряд"},{"id":93,"fio":"Давыдов Илья Денисович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":94,"fio":"Сибагатов Ильдар Альбертович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":95,"fio":"Дорофеев Антон Александрович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":96,"fio":"Кравцов Виктор Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":97,"fio":"Савченко Юлия Николаевна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":98,"fio":"Ивелев Илья Васильевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":99,"fio":"Берлизова Любовь Владимировна","dept":"Группа по ремонту","position":"Маляр 4 разряд"},{"id":100,"fio":"Зарипов Данил Варисович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 2,3"},{"id":101,"fio":"Мутагаров Артур Айратович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10"},{"id":102,"fio":"Зайцев Алексей Николаевич","dept":"Линейно-эксплуатационная служба","position":"Обходчик линейный 4 разряд"},{"id":103,"fio":"Попов Виктор Владимирович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":104,"fio":"Шарый Андрей Алексеевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 4 разряд КС 4,5"},{"id":105,"fio":"Смирнов Юрий Алексеевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":106,"fio":"Политиков Дмитрий Евгеньевич","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 3 разряд"},{"id":107,"fio":"Буравцов Павел Павлович","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 4 разряд"},{"id":108,"fio":"Хаертдинова Ильнара Ринатовна","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":109,"fio":"Рыжков Илья Степанович","dept":"Электростанция собственных нужд","position":"Машинист ДВС 4 разряд"},{"id":110,"fio":"Рыжкова Мария Михайловна","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":111,"fio":"Бухтояров Игорь Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":112,"fio":"Шпаченко Павел Олегович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":113,"fio":"Спесивцев Владислав Евгеньевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":114,"fio":"Бухтело Никита Леонидович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 3 разряд"},{"id":115,"fio":"Береговой Евгений Игоревич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":116,"fio":"Кадыров Марк Валентинович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":117,"fio":"Бажанов Александр Сергеевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":118,"fio":"Хайдарова Аэлита Рифхатовна","dept":"Группа по ремонту","position":"Маляр 4 разряд"},{"id":119,"fio":"Скрябина Аделина Евгеньевна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":120,"fio":"Сигалин Максим Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":121,"fio":"Терентьев Сергей Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":122,"fio":"Скрябин Всеволод Антонович","dept":"Участок по эксплуатации ТВСиК","position":"Слесарь-ремонтник 3р"},{"id":123,"fio":"Кобзев Никита Николаевич","dept":"Химико-аналитическая лаборатория","position":"Трубопроводчик линейный 4 разряд"},{"id":124,"fio":"Хамматова Алина Шамилевна","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":125,"fio":"Алексеев Григорий Александрович","dept":"Группа по хранению и реализации МТР","position":"Механизатор комп бригады на ПРР 3 разряд"},{"id":126,"fio":"Банщиков Богдан Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":127,"fio":"Лифенко Виталий Иванович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":128,"fio":"Ненахов Дмитрий Валерьевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 2,3"},{"id":129,"fio":"Малютин Владимир Владимирович","dept":"Служба связи","position":"Кабельщик-спайщик 5 разряд"},{"id":130,"fio":"Лотников Олег Николаевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":131,"fio":"Махмутов Альберт Расулевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":132,"fio":"Кожин Евгений Михайлович","dept":"Служба связи","position":"Электромонтер станц оборуд РЛС 4 разряд"},{"id":133,"fio":"Кравцова Виктория Сергеевна","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 5 разряд"},{"id":134,"fio":"Зырянов Александр Алексеевич","dept":"Механо-ремонтный участок","position":"Регенераторщик отр масла 3 разряд КС 9,10"},{"id":135,"fio":"Власенко Анастасия Вячеславовна","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":136,"fio":"Зарипова Лилия Рустамовна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":137,"fio":"Власенко Сергей Витальевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":138,"fio":"Дудко Виталий Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":139,"fio":"Ремезов Максим Евгеньевич","dept":"Компрессорные станции","position":"Машинист ТК 9,10"},{"id":140,"fio":"Родионов Александр Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":141,"fio":"Стариков Александр Константинович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":142,"fio":"Родионова Карина Александровна","dept":"Группа по ремонту","position":"Рабочий по компл обслуж и ремонту зданий"},{"id":143,"fio":"Зарипов Марсэль Зельвирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":144,"fio":"Кашкин Александр Васильевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":145,"fio":"Полюдова Вероника Александровна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 3 разряд"},{"id":146,"fio":"Мамонтов Алексей Сергеевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":147,"fio":"Ленских Марина Сергеевна","dept":"Правохеттинское ЛПУ МГ","position":"Специалист по упр корпоративной недвиж"},{"id":148,"fio":"Рыбалко Павел Юрьевич","dept":"Компрессорные станции","position":""},{"id":149,"fio":"Данилов Никита Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":150,"fio":"Кудрявцев Владимир Андреевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 4,5"},{"id":151,"fio":"Комлев Данил Андреевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":152,"fio":"Долан Кежик Монгушович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":153,"fio":"Запятдинов Артём Дамирович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":154,"fio":"Гетманов Даниил Николаевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":155,"fio":"Чалбин Тимофей Владимирович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 9,10"},{"id":156,"fio":"Квеситадзе Юлия Константиновна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":157,"fio":"Афонин Дмитрий Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":158,"fio":"Пуряткин Виталий Александрович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":159,"fio":"Бережных Артем Александрович","dept":"Линейно-эксплуатационная служба","position":"Обходчик линейный 4 разряд"},{"id":160,"fio":"Боченков Павел Ильич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":161,"fio":"Гордеев Максим Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":162,"fio":"Кобзева Анастасия Олеговна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":163,"fio":"Кобзев Дмитрий Алексеевич","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":164,"fio":"Суркова Ольга Андреевна","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":165,"fio":"Гурин Даниил Сергеевич","dept":"Общежития","position":"Горничная 2 разряд"},{"id":166,"fio":"Кожухарь Виктор Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":167,"fio":"Карасев Александр Дмитриевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 5 разряд"},{"id":168,"fio":"Гладков Григорий Витальевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 4 разряд"},{"id":169,"fio":"Медведев Михаил Владимирович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":170,"fio":"Белов Данила Михайлович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":171,"fio":"Глущенко Тимофей Сергеевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 5 разряд"},{"id":172,"fio":"Рыжов Святослав Александрович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":173,"fio":"Зиятдинов Газис Айратович","dept":"Служба связи","position":"Электромонтер ЛСТСиРФ 4 разряд"},{"id":174,"fio":"Севастьянов Богдан Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 4,5"},{"id":175,"fio":"Батталов Мамдух Гамалович","dept":"Группа по ремонту","position":"Плотник 4 разряд"},{"id":176,"fio":"Белянин Кирилл Сергеевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":177,"fio":"Соловьева Наталья Сергеевна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":178,"fio":"Пляшков Игорь Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 1,6"}];
+const PINS = {'1209':{name:'Родион',role:'admin'},'3107':{name:'Григорий',role:'viewer'}};
+const MK = ['Гладков','Кожухарь','Скрябина','Демьянова','Соловьёва','Буравцов','Попов Виктор','Кравцова','Зиятдинов','Шарипова','Вареников','Кобзев Дмитрий'];
 
-const MK_MEMBERS = ['Гладков','Кожухарь','Скрябина','Демьянова','Соловьёва','Буравцов','Попов Виктор','Кравцова','Зиятдинов','Шарипова','Вареников','Кобзев Дмитрий'];
-
-const DEFAULT_EVENTS = {
-  Q1:[{id:'q1_1',name:'ИППиР — 1 кв.',date:'2026-03-31',resp:'Попов В.'},{id:'q1_2',name:'Взаимоконтроль — 1 кв.',date:'2026-03-31',resp:'Попов В.'},{id:'q1_3',name:'АПК 3 уровня — 1 кв.',date:'2026-03-31',resp:'Попов В.'},{id:'q1_4',name:'Актуальные вопросы — 1 кв.',date:'2026-03-31',resp:'Попов В.'},{id:'q1_5',name:'Природа в объективе',date:'2026-01-15',resp:'Скрябина А.'},{id:'q1_6',name:'Сила Газовиков',date:'2026-02-20',resp:'Кожухарь В.'},{id:'q1_7',name:'Поздравление с 23 февраля',date:'2026-02-23',resp:'Кожухарь В.'},{id:'q1_8',name:'Проводы зимы (Масленица)',date:'2026-03-01',resp:'Кожухарь В.'},{id:'q1_9',name:'Поздравление с 8 марта',date:'2026-03-08',resp:'Кожухарь В.'},{id:'q1_10',name:'Брейн-ринг по ОТ',date:'2026-03-20',resp:'Попов В.'},{id:'q1_11',name:'Скажем курению нет',date:'2026-03-20',resp:'Скрябина А.'},{id:'q1_12',name:'День именинников',date:'2026-03-25',resp:'Демьянова М.'}],
-  Q2:[{id:'q2_1',name:'ИППиР — 2 кв.',date:'2026-06-30',resp:'Попов В.'},{id:'q2_2',name:'Взаимоконтроль — 2 кв.',date:'2026-06-30',resp:'Попов В.'},{id:'q2_3',name:'АПК 3 уровня — 2 кв.',date:'2026-06-30',resp:'Попов В.'},{id:'q2_4',name:'Актуальные вопросы — 2 кв.',date:'2026-06-30',resp:'Попов В.'},{id:'q2_5',name:'Квест по ОТ',date:'2026-04-15',resp:'Попов В.'},{id:'q2_6',name:'Победа глазами детей',date:'2026-05-07',resp:'Демьянова М.'},{id:'q2_7',name:'Уроки подвига',date:'2026-05-09',resp:'Скрябина А.'},{id:'q2_8',name:'Аллея выпускников',date:'2026-05-20',resp:'Кожухарь В.'},{id:'q2_9',name:'Эко-модники',date:'2026-05-22',resp:'Скрябина А.'},{id:'q2_10',name:'Лучший класс (макулатура)',date:'2026-05-25',resp:'Демьянова М.'},{id:'q2_11',name:'Георгиевская лента',date:'2026-05-09',resp:'Скрябина А.'},{id:'q2_12',name:'Даёшь молодёжь',date:'2026-06-27',resp:'Кожухарь В.'},{id:'q2_13',name:'Дыхание (Зел. кабинеты)',date:'2026-06-15',resp:'Демьянова М.'},{id:'q2_14',name:'Чистый патруль',date:'2026-06-20',resp:'Скрябина А.'}],
-  Q3:[{id:'q3_1',name:'ИППиР — 3 кв.',date:'2026-09-30',resp:'Попов В.'},{id:'q3_2',name:'Взаимоконтроль — 3 кв.',date:'2026-09-30',resp:'Попов В.'},{id:'q3_3',name:'АПК 3 уровня — 3 кв.',date:'2026-09-30',resp:'Попов В.'},{id:'q3_4',name:'Актуальные вопросы — 3 кв.',date:'2026-09-30',resp:'Попов В.'},{id:'q3_5',name:'Лучики добра',date:'2026-07-15',resp:'Демьянова М.'},{id:'q3_6',name:'Бегущий фонарик',date:'2026-08-08',resp:'Кожухарь В.'},{id:'q3_7',name:'Молодой Газовик',date:'2026-08-15',resp:'Кожухарь В.'},{id:'q3_8',name:'Туристический сплав',date:'2026-08-22',resp:'Кожухарь В.'},{id:'q3_9',name:'Портфель первоклассника',date:'2026-09-01',resp:'Кожухарь В.'},{id:'q3_10',name:'Вместе мы сила',date:'2026-09-12',resp:'Демьянова М.'},{id:'q3_11',name:'Рука помощи',date:'2026-09-05',resp:'Скрябина А.'},{id:'q3_12',name:'Я — патриот',date:'2026-09-15',resp:'Скрябина А.'},{id:'q3_13',name:'Велопробег',date:'2026-09-19',resp:'Кожухарь В.'},{id:'q3_14',name:'Вместе ярче',date:'2026-09-25',resp:'Демьянова М.'}],
-  Q4:[{id:'q4_1',name:'ИППиР — 4 кв.',date:'2026-12-31',resp:'Попов В.'},{id:'q4_2',name:'Взаимоконтроль — 4 кв.',date:'2026-12-31',resp:'Попов В.'},{id:'q4_3',name:'АПК 3 уровня — 4 кв.',date:'2026-12-31',resp:'Попов В.'},{id:'q4_4',name:'Актуальные вопросы — 4 кв.',date:'2026-12-31',resp:'Попов В.'},{id:'q4_5',name:'Рационализаторские предложения',date:'2026-11-01',resp:'Попов В.'},{id:'q4_6',name:'НТК школьников',date:'2026-10-15',resp:'Попов В.'},{id:'q4_7',name:'Научно-практич. конференция',date:'2026-10-20',resp:'Попов В.'},{id:'q4_8',name:'Гуляй, пока молодой',date:'2026-11-14',resp:'Кожухарь В.'},{id:'q4_9',name:'Новогодняя серия',date:'2026-12-20',resp:'Кожухарь В.'},{id:'q4_10',name:'Силушка русская',date:'2026-10-01',resp:'Скрябина А.'},{id:'q4_11',name:'Добрые крышечки',date:'2026-12-01',resp:'Скрябина А.'},{id:'q4_12',name:'Урок профориентации',date:'2026-10-10',resp:'Попов В.'}]
+const EVENTS_DEFAULT = {
+  Q1:[{id:'q1_1',name:'ИППиР',date:'2026-03-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q1_2',name:'Взаимоконтроль',date:'2026-03-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q1_3',name:'АПК 3 уровня',date:'2026-03-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q1_4',name:'Актуальные вопросы',date:'2026-03-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q1_5',name:'Природа в объективе',date:'2026-01-15',resp:'Скрябина А.',dir:'Информационное'},{id:'q1_6',name:'Сила Газовиков',date:'2026-02-20',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q1_7',name:'Поздравление с 23 февраля',date:'2026-02-23',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q1_8',name:'Проводы зимы (Масленица)',date:'2026-03-01',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q1_9',name:'Поздравление с 8 марта',date:'2026-03-08',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q1_10',name:'Брейн-ринг по ОТ',date:'2026-03-20',resp:'Попов В.',dir:'Производственно-научное'},{id:'q1_11',name:'Скажем курению нет',date:'2026-03-20',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q1_12',name:'День именинников',date:'2026-03-25',resp:'Демьянова М.',dir:'Культурно-спортивное'}],
+  Q2:[{id:'q2_1',name:'ИППиР',date:'2026-06-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q2_2',name:'Взаимоконтроль',date:'2026-06-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q2_3',name:'АПК 3 уровня',date:'2026-06-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q2_4',name:'Актуальные вопросы',date:'2026-06-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q2_5',name:'Квест по ОТ',date:'2026-04-15',resp:'Попов В.',dir:'Производственно-научное'},{id:'q2_6',name:'Победа глазами детей',date:'2026-05-07',resp:'Демьянова М.',dir:'Общественно-социальное'},{id:'q2_7',name:'Уроки подвига',date:'2026-05-09',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q2_8',name:'Аллея выпускников',date:'2026-05-20',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q2_9',name:'Эко-модники',date:'2026-05-22',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q2_10',name:'Лучший класс (макулатура)',date:'2026-05-25',resp:'Демьянова М.',dir:'Общественно-социальное'},{id:'q2_11',name:'Георгиевская лента',date:'2026-05-09',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q2_12',name:'Даёшь молодёжь',date:'2026-06-27',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q2_13',name:'Дыхание (зел. кабинеты)',date:'2026-06-15',resp:'Демьянова М.',dir:'Общественно-социальное'},{id:'q2_14',name:'Чистый патруль',date:'2026-06-20',resp:'Скрябина А.',dir:'Общественно-социальное'}],
+  Q3:[{id:'q3_1',name:'ИППиР',date:'2026-09-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q3_2',name:'Взаимоконтроль',date:'2026-09-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q3_3',name:'АПК 3 уровня',date:'2026-09-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q3_4',name:'Актуальные вопросы',date:'2026-09-30',resp:'Попов В.',dir:'Производственно-научное'},{id:'q3_5',name:'Лучики добра',date:'2026-07-15',resp:'Демьянова М.',dir:'Общественно-социальное'},{id:'q3_6',name:'Бегущий фонарик',date:'2026-08-08',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q3_7',name:'Молодой Газовик',date:'2026-08-15',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q3_8',name:'Туристический сплав',date:'2026-08-22',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q3_9',name:'Портфель первоклассника',date:'2026-09-01',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q3_10',name:'Вместе мы сила',date:'2026-09-12',resp:'Демьянова М.',dir:'Общественно-социальное'},{id:'q3_11',name:'Рука помощи',date:'2026-09-05',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q3_12',name:'Я — патриот',date:'2026-09-15',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q3_13',name:'Велопробег',date:'2026-09-19',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q3_14',name:'Вместе ярче',date:'2026-09-25',resp:'Демьянова М.',dir:'Культурно-спортивное'}],
+  Q4:[{id:'q4_1',name:'ИППиР',date:'2026-12-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_2',name:'Взаимоконтроль',date:'2026-12-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_3',name:'АПК 3 уровня',date:'2026-12-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_4',name:'Актуальные вопросы',date:'2026-12-31',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_5',name:'Рационализаторские предложения',date:'2026-11-01',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_6',name:'НТК школьников',date:'2026-10-15',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_7',name:'Научно-практич. конференция',date:'2026-10-20',resp:'Попов В.',dir:'Производственно-научное'},{id:'q4_8',name:'Гуляй, пока молодой',date:'2026-11-14',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q4_9',name:'Новогодняя серия',date:'2026-12-20',resp:'Кожухарь В.',dir:'Культурно-спортивное'},{id:'q4_10',name:'Силушка русская',date:'2026-10-01',resp:'Скрябина А.',dir:'Культурно-спортивное'},{id:'q4_11',name:'Добрые крышечки',date:'2026-12-01',resp:'Скрябина А.',dir:'Общественно-социальное'},{id:'q4_12',name:'Урок профориентации',date:'2026-10-10',resp:'Попов В.',dir:'Производственно-научное'}]
 };
 
 const Q_INFO = {
-  Q1:{name:'Q1',period:'Январь–Март',color:'#3b82f6',target:71},
-  Q2:{name:'Q2',period:'Апрель–Июнь',color:'#22c55e',target:106},
-  Q3:{name:'Q3',period:'Июль–Сентябрь',color:'#f59e0b',target:133},
-  Q4:{name:'Q4',period:'Октябрь–Декабрь',color:'#a855f7',target:152}
+  Q1:{name:'Q1',period:'Январь–Март',color:'#4f8ef7',target:71},
+  Q2:{name:'Q2',period:'Апрель–Июнь',color:'#22d3a5',target:106},
+  Q3:{name:'Q3',period:'Июль–Сентябрь',color:'#fbbf24',target:133},
+  Q4:{name:'Q4',period:'Октябрь–Декабрь',color:'#a78bfa',target:152}
 };
 
-const EV_ICONS = {
-  'ИППиР':'📋','Взаимоконтроль':'🔍','АПК':'🛡','Актуальные вопросы':'💬',
-  'Брейн':'🧠','Квест':'🎯','Природа':'📷','Сила Газовиков':'💪',
-  'Поздравление':'🎉','Масленица':'🥞','Проводы зимы':'❄️','Победа':'🏆',
-  'Уроки подвига':'🎖','Аллея':'🌳','Эко':'♻️','Лучший класс':'📚',
-  'Георгиевская':'🎗','Даёшь молодёжь':'🎊','Дыхание':'🌿','Чистый патруль':'🧹',
-  'Лучики':'☀️','Бегущий фонарик':'🏃','Молодой Газовик':'⚡','Туристический':'🏕',
-  'Портфель':'🎒','Вместе мы сила':'🤝','Рука помощи':'🤲','Патриот':'🇷🇺',
-  'Велопробег':'🚴','Вместе ярче':'💡','Рационализаторские':'💡','НТК':'🔬',
-  'Научно':'📖','Гуляй':'🕺','Новогодн':'🎄','Силушка':'🦅',
-  'Добрые крышечки':'🌱','Урок профориентации':'🏭','Скажем курению':'🚭',
-  'День именинников':'🎂','Курению':'🚭','Именинников':'🎂','Ярче':'💡'
-};
+const EV_ICONS = {'ИППиР':'📋','Взаим':'🔍','АПК':'🛡','Актуал':'💬','Брейн':'🧠','Квест':'🎯','Природа':'📷','Сила Газ':'💪','Поздравл':'🎉','Масленица':'🥞','Проводы':'❄️','Победа':'🏆','Уроки подвига':'🎖','Аллея':'🌳','Эко':'♻️','Лучший':'📚','Георги':'🎗','Даёшь':'🎊','Дыхание':'🌿','Чистый':'🧹','Лучики':'☀️','Бегущий':'🏃','Молодой Газ':'⚡','Туристич':'🏕','Портфель':'🎒','Вместе':'🤝','Рука':'🤲','патриот':'🇷🇺','Велопробег':'🚴','Ярче':'💡','Рационал':'💡','НТК':'🔬','Научно':'📖','Гуляй':'🕺','Новогодн':'🎄','Силушка':'🦅','Крышечки':'🌱','Профориент':'🏭','Курению':'🚭','Именинников':'🎂'};
 
 // ============================================================
 // STORAGE
 // ============================================================
-function loadData() {
-  try {
-    const raw = localStorage.getItem('mk_smr_2026');
-    if (raw) return JSON.parse(raw);
-  } catch(e) {}
-  return { events: JSON.parse(JSON.stringify(DEFAULT_EVENTS)), scores: {} };
+function load(){
+  try{const r=localStorage.getItem('mk26');if(r)return JSON.parse(r);}catch(e){}
+  return{events:JSON.parse(JSON.stringify(EVENTS_DEFAULT)),scores:{},comments:{},people:null};
 }
+function save(){localStorage.setItem('mk26',JSON.stringify(D));}
 
-function saveData() {
-  localStorage.setItem('mk_smr_2026', JSON.stringify(appData));
-}
-
-let appData = loadData();
+let D = load();
+// Люди из данных или localStorage
+const ORIG_PEOPLE=[{"id":1,"fio":"Сигалин Игорь Юрьевич","dept":"Компрессорные станции","position":"Машинист ТК 6р КС 2,3"},{"id":2,"fio":"Поляков Владимир Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":3,"fio":"Гнипа Евгений Юрьевич","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 1 категории КС 1,6"},{"id":4,"fio":"Лоб Владимир Юрьевич","dept":"Служба связи","position":"Электромеханик связи"},{"id":5,"fio":"Хаертдинов Ильнур Раисович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":6,"fio":"Баканов Дмитрий Владимирович","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 1 категории КС 9,10"},{"id":7,"fio":"Сабиров Руслан Фуатович","dept":"Линейно-эксплуатационная служба","position":"Мастер"},{"id":8,"fio":"Зыков Андрей Владимирович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":9,"fio":"Смирнов Владислав Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":10,"fio":"Тимершаехов Зельфир Зуфатович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":11,"fio":"Юровских Николай Викторович","dept":"Ремонтно-эксплуатационный пункт","position":"Электрогазосварщик 6 разряд"},{"id":12,"fio":"Фаизов Флоред Нагимович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":13,"fio":"Ильин Вадим Александрович","dept":"Группа по ОТ и ПБ","position":"Заместитель главного инженера по ОТ"},{"id":14,"fio":"Ивашков Савелий Игоревич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":15,"fio":"Пятковский Илья Леонидович","dept":"Служба защиты от коррозии","position":"Инженер по ЭХЗ 2 категории"},{"id":16,"fio":"Авраменко Ирина Игоревна","dept":"Диспетчерская служба","position":"Оператор диспетчерской службы"},{"id":17,"fio":"Бутина Алена Игоревна","dept":"Общежития","position":"Дворник 1 разряд"},{"id":18,"fio":"Сабирова Анна Валерьевна","dept":"Группа по техническому обслуживанию","position":"Уборщик производственных помещений"},{"id":19,"fio":"Гулиев Нусрет Габиль оглы","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":20,"fio":"Демьянов Игорь Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Инженер"},{"id":21,"fio":"Дубровин Дмитрий Васильевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":22,"fio":"Шарикова Дарья Анатольевна","dept":"Участок по ТОиР оборудования электроснаб","position":"Аккумуляторщик 3 разряд"},{"id":23,"fio":"Иванов Евгений Сергеевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 6 разряд"},{"id":24,"fio":"Кадырова Екатерина Викторовна","dept":"Группа метрологического обеспечения","position":"Инженер по метрологии"},{"id":25,"fio":"Калмыков Александр Алексеевич","dept":"Группа по ремонту","position":"Кровельщик по стальным кровлям 4 разряд"},{"id":26,"fio":"Куртеева Дарья Алексеевна","dept":"Группа по ремонту","position":"Рабочий по компл обслуж и ремонту зданий"},{"id":27,"fio":"Луценко Иван Викторович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10 2 категория"},{"id":28,"fio":"Макин Александр Викторович","dept":"Линейно-эксплуатационная служба","position":"Инженер"},{"id":29,"fio":"Макина Марина Александровна","dept":"Компрессорные станции","position":"Регенераторщик отр масла 3 разряд КС 7,8"},{"id":30,"fio":"Мартынов Максим Вячеславович","dept":"Служба связи","position":"Электромонтер по обслуживанию ЭУ 5 разряд"},{"id":31,"fio":"Мацкевич Татьяна Николаевна","dept":"Правохеттинское ЛПУ МГ","position":"Секретарь руководителя"},{"id":32,"fio":"Оселедец Дарья Анатольевна","dept":"Общежитие вахтового персонала","position":"Машинист по стирке и ремонту СО 2 разряд"},{"id":33,"fio":"Петров Андрей Николаевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 9,10"},{"id":34,"fio":"Сазонов Алексей Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":35,"fio":"Сивирян Михаил Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 2,3"},{"id":36,"fio":"Соколов Роман Николаевич","dept":"Группа управления энергоресурсами","position":"Инженер"},{"id":37,"fio":"Цаплин Виталий Эдуардович","dept":"Служба связи","position":"Старший электромеханик связи"},{"id":38,"fio":"Изотова Маргарита Александровна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":39,"fio":"Игнатьев Дмитрий Сергеевич","dept":"Электростанция собственных нужд","position":"Машинист ГТУ 4 разряд"},{"id":40,"fio":"Ловягин Андрей Николаевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 7,8"},{"id":41,"fio":"Светличников Алексей Сергеевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 5 разряд"},{"id":42,"fio":"Соколова Светлана Витальевна","dept":"Группа управления энергоресурсами","position":"Техник 2 категории"},{"id":43,"fio":"Нежинский Олег Витальевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":44,"fio":"Авраменко Кирилл Вячеславович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":45,"fio":"Жанжаров Вадим Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 4 разряд КС 9,10"},{"id":46,"fio":"Сабиров Вадим Фуатович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":47,"fio":"Волков Александр Витальевич","dept":"Линейно-эксплуатационная служба","position":"Начальник службы"},{"id":48,"fio":"Богомол Илья Владимирович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 4 разряд"},{"id":49,"fio":"Берлизов Алексей Евгеньевич","dept":"Служба связи","position":"Электромонтер СОТС 5 разряд"},{"id":50,"fio":"Демьянова Марина Юрьевна","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":51,"fio":"Шестаков Сергей Васильевич","dept":"Механо-ремонтный участок","position":"Инженер по ремонту 2 категории КС 7,8"},{"id":52,"fio":"Зозуля Максим Сергеевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 5 разряд"},{"id":53,"fio":"Дейнекин Константин Олегович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 4,5"},{"id":54,"fio":"Чарушников Дмитрий Анатольевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 2,3"},{"id":55,"fio":"Сенновский Семён Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":56,"fio":"Заречный Андрей Владимирович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 9,10"},{"id":57,"fio":"Павленко Антон Александрович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 7,8"},{"id":58,"fio":"Полунин Виталий Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":59,"fio":"Рукавишников Владислав Михайлович","dept":"Служба связи","position":"Электромеханик связи"},{"id":60,"fio":"Кожевников Александр Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 5 разряд"},{"id":61,"fio":"Родионов Андрей Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":62,"fio":"Шарипова Дарья Андреевна","dept":"Служба защиты от коррозии","position":"Техник 2 категории"},{"id":63,"fio":"Белохотюк Сергей Игоревич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 4,5"},{"id":64,"fio":"Попова Ксения Александровна","dept":"КСК","position":"Руководитель коллектива"},{"id":65,"fio":"Амани Рустам Мирвайс","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":66,"fio":"Ломов Владислав Петрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":67,"fio":"Тимофеева Лариса Юрьевна","dept":"Общежитие вахтового персонала","position":"Машинист по стирке и ремонту СО 2 разряд"},{"id":68,"fio":"Казачкова Александра Васильевна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 3 разряд"},{"id":69,"fio":"Каскинов Айдар Раифович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":70,"fio":"Ниязов Надир Талипович","dept":"Компрессорные станции","position":""},{"id":71,"fio":"Каскинова Дарья Сергеевна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":72,"fio":"Носалёв Виталий Николаевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10"},{"id":73,"fio":"Рябников Олег Сергеевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 2,3"},{"id":74,"fio":"Гаркуша Никита Владимирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":75,"fio":"Баткаев Евгений Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":76,"fio":"Медведев Дмитрий Алексеевич","dept":"Автотракторное хозяйство","position":"Механик"},{"id":77,"fio":"Кондратов Дмитрий Андреевич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":78,"fio":"Спицин Кирилл Юрьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":79,"fio":"Вареников Родион Дмитриевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":80,"fio":"Мухин Вадим Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":81,"fio":"Фомин Андрей Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":82,"fio":"Екимов Дмитрий Вадимович","dept":"Электростанция собственных нужд","position":"Машинист ГТУ 4 разряд"},{"id":83,"fio":"Рогов Алексей Алексеевич","dept":"Ремонтно-эксплуатационный пункт","position":"Монтажник ТТ 5 разряд"},{"id":84,"fio":"Абишов Даниар Булатович","dept":"Служба защиты от коррозии","position":"Электромонтер по РиОЭО 4 разряд"},{"id":85,"fio":"Ляхнович Александр Геннадьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":86,"fio":"Сидоров Антон Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":87,"fio":"Савченко Ростислав Романович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 4,5"},{"id":88,"fio":"Минина Виктория Евгеньевна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":89,"fio":"Колядин Дмитрий Владимирович","dept":"Компрессорные станции","position":""},{"id":90,"fio":"Гурин Михаил Владимирович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":91,"fio":"Исаев Евгений Сергеевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":92,"fio":"Плюхина Анастасия Эдуардовна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 4 разряд"},{"id":93,"fio":"Давыдов Илья Денисович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":94,"fio":"Сибагатов Ильдар Альбертович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":95,"fio":"Дорофеев Антон Александрович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":96,"fio":"Кравцов Виктор Викторович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":97,"fio":"Савченко Юлия Николаевна","dept":"Общежития","position":"Горничная 2 разряд"},{"id":98,"fio":"Ивелев Илья Васильевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":99,"fio":"Берлизова Любовь Владимировна","dept":"Группа по ремонту","position":"Маляр 4 разряд"},{"id":100,"fio":"Зарипов Данил Варисович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 2,3"},{"id":101,"fio":"Мутагаров Артур Айратович","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 9,10"},{"id":102,"fio":"Зайцев Алексей Николаевич","dept":"Линейно-эксплуатационная служба","position":"Обходчик линейный 4 разряд"},{"id":103,"fio":"Попов Виктор Владимирович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":104,"fio":"Шарый Андрей Алексеевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 4 разряд КС 4,5"},{"id":105,"fio":"Смирнов Юрий Алексеевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":106,"fio":"Политиков Дмитрий Евгеньевич","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 3 разряд"},{"id":107,"fio":"Буравцов Павел Павлович","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 4 разряд"},{"id":108,"fio":"Хаертдинова Ильнара Ринатовна","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":109,"fio":"Рыжков Илья Степанович","dept":"Электростанция собственных нужд","position":"Машинист ДВС 4 разряд"},{"id":110,"fio":"Рыжкова Мария Михайловна","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":111,"fio":"Бухтояров Игорь Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":112,"fio":"Шпаченко Павел Олегович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":113,"fio":"Спесивцев Владислав Евгеньевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":114,"fio":"Бухтело Никита Леонидович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 3 разряд"},{"id":115,"fio":"Береговой Евгений Игоревич","dept":"Компрессорные станции","position":"Инженер по ЭОГО КС 1,6"},{"id":116,"fio":"Кадыров Марк Валентинович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":117,"fio":"Бажанов Александр Сергеевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":118,"fio":"Хайдарова Аэлита Рифхатовна","dept":"Группа по ремонту","position":"Маляр 4 разряд"},{"id":119,"fio":"Скрябина Аделина Евгеньевна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":120,"fio":"Сигалин Максим Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":121,"fio":"Терентьев Сергей Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":122,"fio":"Скрябин Всеволод Антонович","dept":"Участок по эксплуатации ТВСиК","position":"Слесарь-ремонтник 3р"},{"id":123,"fio":"Кобзев Никита Николаевич","dept":"Химико-аналитическая лаборатория","position":"Трубопроводчик линейный 4 разряд"},{"id":124,"fio":"Хамматова Алина Шамилевна","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":125,"fio":"Алексеев Григорий Александрович","dept":"Группа по хранению и реализации МТР","position":"Механизатор комп бригады на ПРР 3 разряд"},{"id":126,"fio":"Банщиков Богдан Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":127,"fio":"Лифенко Виталий Иванович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":128,"fio":"Ненахов Дмитрий Валерьевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 2,3"},{"id":129,"fio":"Малютин Владимир Владимирович","dept":"Служба связи","position":"Кабельщик-спайщик 5 разряд"},{"id":130,"fio":"Лотников Олег Николаевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 5 разряд"},{"id":131,"fio":"Махмутов Альберт Расулевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":132,"fio":"Кожин Евгений Михайлович","dept":"Служба связи","position":"Электромонтер станц оборуд РЛС 4 разряд"},{"id":133,"fio":"Кравцова Виктория Сергеевна","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 5 разряд"},{"id":134,"fio":"Зырянов Александр Алексеевич","dept":"Механо-ремонтный участок","position":"Регенераторщик отр масла 3 разряд КС 9,10"},{"id":135,"fio":"Власенко Анастасия Вячеславовна","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":136,"fio":"Зарипова Лилия Рустамовна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":137,"fio":"Власенко Сергей Витальевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 2,3"},{"id":138,"fio":"Дудко Виталий Юрьевич","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":139,"fio":"Ремезов Максим Евгеньевич","dept":"Компрессорные станции","position":"Машинист ТК 9,10"},{"id":140,"fio":"Родионов Александр Михайлович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":141,"fio":"Стариков Александр Константинович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 4 разряд"},{"id":142,"fio":"Родионова Карина Александровна","dept":"Группа по ремонту","position":"Рабочий по компл обслуж и ремонту зданий"},{"id":143,"fio":"Зарипов Марсэль Зельвирович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":144,"fio":"Кашкин Александр Васильевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 1,6"},{"id":145,"fio":"Полюдова Вероника Александровна","dept":"Химико-аналитическая лаборатория","position":"Лаборант химического анализа 3 разряд"},{"id":146,"fio":"Мамонтов Алексей Сергеевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 4 разряд"},{"id":147,"fio":"Ленских Марина Сергеевна","dept":"Правохеттинское ЛПУ МГ","position":"Специалист по упр корпоративной недвиж"},{"id":148,"fio":"Рыбалко Павел Юрьевич","dept":"Компрессорные станции","position":""},{"id":149,"fio":"Данилов Никита Александрович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":150,"fio":"Кудрявцев Владимир Андреевич","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 4,5"},{"id":151,"fio":"Комлев Данил Андреевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":152,"fio":"Долан Кежик Монгушович","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":153,"fio":"Запятдинов Артём Дамирович","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":154,"fio":"Гетманов Даниил Николаевич","dept":"Служба ведомственной пожарной охраны","position":"Пожарный 4 разряд"},{"id":155,"fio":"Чалбин Тимофей Владимирович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 9,10"},{"id":156,"fio":"Квеситадзе Юлия Константиновна","dept":"Общежитие вахтового персонала","position":"Горничная 2 разряд"},{"id":157,"fio":"Афонин Дмитрий Алексеевич","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":158,"fio":"Пуряткин Виталий Александрович","dept":"Компрессорные станции","position":"Машинист ТК 5р КС 1,6"},{"id":159,"fio":"Бережных Артем Александрович","dept":"Линейно-эксплуатационная служба","position":"Обходчик линейный 4 разряд"},{"id":160,"fio":"Боченков Павел Ильич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":161,"fio":"Гордеев Максим Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 4,5"},{"id":162,"fio":"Кобзева Анастасия Олеговна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":163,"fio":"Кобзев Дмитрий Алексеевич","dept":"Группа метрологического обеспечения","position":"Слесарь по КИПиА 3 разряд"},{"id":164,"fio":"Суркова Ольга Андреевна","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 7,8"},{"id":165,"fio":"Гурин Даниил Сергеевич","dept":"Общежития","position":"Горничная 2 разряд"},{"id":166,"fio":"Кожухарь Виктор Валерьевич","dept":"Компрессорные станции","position":"Машинист ТК 4р КС 9,10"},{"id":167,"fio":"Карасев Александр Дмитриевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 5 разряд"},{"id":168,"fio":"Гладков Григорий Витальевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 4 разряд"},{"id":169,"fio":"Медведев Михаил Владимирович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":170,"fio":"Белов Данила Михайлович","dept":"Участок по ТОиР оборудования электроснаб","position":"Электромонтер по рем и обсл ЭО 2 разряд"},{"id":171,"fio":"Глущенко Тимофей Сергеевич","dept":"Служба защиты от коррозии","position":"Монтер по ЗПТ от коррозии 5 разряд"},{"id":172,"fio":"Рыжов Святослав Александрович","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":173,"fio":"Зиятдинов Газис Айратович","dept":"Служба связи","position":"Электромонтер ЛСТСиРФ 4 разряд"},{"id":174,"fio":"Севастьянов Богдан Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 4,5"},{"id":175,"fio":"Батталов Мамдух Гамалович","dept":"Группа по ремонту","position":"Плотник 4 разряд"},{"id":176,"fio":"Белянин Кирилл Сергеевич","dept":"Линейно-эксплуатационная служба","position":"Трубопроводчик линейный 3 разряд"},{"id":177,"fio":"Соловьева Наталья Сергеевна","dept":"Участок по обслуж автоматики КС и ЛЧМГ","position":"Слесарь по КИПиА 3 разряд"},{"id":178,"fio":"Пляшков Игорь Александрович","dept":"Механо-ремонтный участок","position":"Слесарь по ремонту ТУ 3 разряд КС 1,6"}]
+;
+let PEOPLE = D.people || ORIG_PEOPLE
+;
+if(!D.people){D.people=PEOPLE;save();}
 
 // ============================================================
 // STATE
 // ============================================================
-let currentScreen = 'home';
-let currentQuarter = null;
-let currentEvent = null;
-let pickerPersonId = null;
-let screenHistory = [];
-let currentDeptFilter = 'all';
+let curScreen='pin', scrStack=[], curQ=null, curEv=null;
+let pickerPid=null, pickerPendingScore=undefined;
+let curUser=null, deptFilter='all', pplDeptFilter='all';
 
 // ============================================================
 // NAVIGATION
 // ============================================================
-function showScreen(name, pushHistory = true) {
-  if (pushHistory && currentScreen !== name) screenHistory.push(currentScreen);
-  
-  document.querySelectorAll('.screen').forEach(s => {
-    s.classList.add('hidden');
-    s.classList.remove('slide-left');
+function goScreen(name,push=true){
+  if(push&&curScreen!==name)scrStack.push(curScreen);
+  document.querySelectorAll('.scr').forEach(s=>{s.classList.remove('back');s.classList.add('out');});
+  const next=document.getElementById('scr-'+name);
+  next.classList.remove('out','back');
+  curScreen=name;
+  // bnav
+  const noNav=['pin','quarter','event'].includes(name);
+  document.getElementById('bnav').style.display=noNav?'none':'flex';
+  ['home','people','stats'].forEach(n=>{
+    const b=document.getElementById('nb-'+n);
+    if(b)b.classList.toggle('on',n===name);
   });
-
-  const next = document.getElementById('screen-' + name);
-  next.classList.remove('hidden');
-  currentScreen = name;
-
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector('.bottom-nav').style.display = (name === 'login') ? 'none' : 'flex';
-  if (name === 'home') document.getElementById('nav-home').classList.add('active');
-  if (name === 'stats') { document.getElementById('nav-stats').classList.add('active'); renderStats(); }
-  if (name === 'home') renderHome();
+  if(name==='home')renderHome();
+  if(name==='stats')renderStats();
+  if(name==='people')renderAllPeople();
 }
-
-function goBack() {
-  if (screenHistory.length > 0) {
-    const prev = screenHistory.pop();
-    showScreen(prev, false);
-  } else {
-    showScreen('home', false);
+function goBack(){
+  if(scrStack.length){
+    const prev=scrStack.pop();
+    document.querySelectorAll('.scr').forEach(s=>{s.classList.add('out');s.classList.remove('back');});
+    document.getElementById('scr-'+curScreen).classList.add('back');
+    document.getElementById('scr-'+curScreen).classList.remove('out');
+    const next=document.getElementById('scr-'+prev);
+    next.classList.remove('out','back');
+    curScreen=prev;
+    const noNav=['pin','quarter','event'].includes(prev);
+    document.getElementById('bnav').style.display=noNav?'none':'flex';
+    if(prev==='home')renderHome();
   }
 }
 
 // ============================================================
 // HELPERS
 // ============================================================
-function getEventIcon(name) {
-  for (const [key, icon] of Object.entries(EV_ICONS)) {
-    if (name.includes(key)) return icon;
+function isMK(fio){return MK.some(m=>fio.includes(m.split(' ')[0]));}
+function evIcon(name){for(const[k,v]of Object.entries(EV_ICONS))if(name.includes(k))return v;return'📌';}
+function initials(fio){return fio.split(' ').slice(0,2).map(w=>w[0]||'').join('');}
+function getScores(eid){return D.scores[eid]||{};}
+function getComment(eid,pid){return(D.comments[eid]||{})[pid]||'';}
+function getEvParticipants(eid){return Object.values(getScores(eid)).filter(v=>v>0).length;}
+function getAllEvCount(){return Object.values(D.events).flat().length;}
+function getPersonTotal(pid){
+  let n=0;
+  Object.values(D.scores).forEach(s=>{if(s[pid]&&s[pid]>0)n++;});
+  return n;
+}
+function getUniqueInvolved(){
+  const s=new Set();
+  Object.values(D.scores).forEach(ev=>Object.entries(ev).forEach(([pid,v])=>{if(v>0)s.add(+pid);}));
+  return s.size;
+}
+function getQInvolved(q){
+  const s=new Set();
+  (D.events[q]||[]).forEach(ev=>{
+    Object.entries(getScores(ev.id)).forEach(([pid,v])=>{if(v>0)s.add(+pid);});
+  });
+  return s.size;
+}
+function vib(p=[30]){if(navigator.vibrate)navigator.vibrate(p);}
+function toast(msg,dur=2000){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),dur);
+}
+function scoreClass(v){if(v===1)return'b1';if(v===2)return'b2';if(v===3)return'b3';if(v===-1)return'bm';return'b0';}
+function scoreText(v){if(v===1)return'1';if(v===2)return'2';if(v===3)return'3';if(v===-1)return'✕';return'·';}
+function scoreBg(v){if(v===1)return'rgba(79,142,247,.15)';if(v===2)return'rgba(34,211,165,.15)';if(v===3)return'rgba(251,191,36,.15)';if(v===-1)return'rgba(248,113,113,.1)';return'var(--s2)';}
+function scoreColor(v){if(v===1)return'var(--a2)';if(v===2)return'var(--green)';if(v===3)return'var(--yellow)';if(v===-1)return'var(--red)';return'var(--t3)';}
+
+// ============================================================
+// PIN
+// ============================================================
+let pinStr='';
+const h=new Date().getHours();
+document.getElementById('pin-greet').textContent=h<6?'Доброй ночи! 🌙':h<12?'Доброе утро! 🌅':h<18?'Добрый день! ☀️':'Добрый вечер! 🌆';
+
+function pk(d){
+  if(pinStr.length>=4)return;
+  vib([15]);pinStr+=d;updDots();
+  if(pinStr.length===4)setTimeout(checkPin,150);
+}
+function pdel(){if(!pinStr.length)return;vib([10]);pinStr=pinStr.slice(0,-1);updDots();}
+function updDots(){
+  for(let i=0;i<4;i++){const d=document.getElementById('pd'+i);d.className='pdot';if(i<pinStr.length)d.classList.add('on');}
+}
+function checkPin(){
+  const u=PINS[pinStr];
+  if(u){
+    for(let i=0;i<4;i++)document.getElementById('pd'+i).className='pdot ok';
+    vib([30,40,80]);curUser=u;
+    setTimeout(()=>goScreen('home',false),500);
+  } else {
+    for(let i=0;i<4;i++)document.getElementById('pd'+i).className='pdot err';
+    vib([80,40,80]);
+    document.getElementById('pin-err').textContent='Неверный PIN-код';
+    document.getElementById('pin-err').style.opacity='1';
+    const wrap=document.querySelector('.pin-dots');wrap.classList.add('shake');
+    setTimeout(()=>{wrap.classList.remove('shake');pinStr='';updDots();document.getElementById('pin-err').style.opacity='0';},1200);
   }
-  return '📌';
-}
-
-function getScores(eventId) {
-  return appData.scores[eventId] || {};
-}
-
-function getEventParticipantCount(eventId) {
-  const s = getScores(eventId);
-  return Object.values(s).filter(v => v > 0).length;
-}
-
-function getPersonTotalEvents() {
-  const totals = {};
-  PEOPLE.forEach(p => totals[p.id] = 0);
-  Object.values(appData.scores).forEach(evScores => {
-    Object.entries(evScores).forEach(([pid, score]) => {
-      if (score > 0) totals[parseInt(pid)] = (totals[parseInt(pid)] || 0) + 1;
-    });
-  });
-  return totals;
-}
-
-function getUniqueInvolvedCount() {
-  const involved = new Set();
-  Object.values(appData.scores).forEach(evScores => {
-    Object.entries(evScores).forEach(([pid, score]) => {
-      if (score > 0) involved.add(parseInt(pid));
-    });
-  });
-  return involved.size;
-}
-
-function isMK(fio) {
-  return MK_MEMBERS.some(m => fio.includes(m.split(' ')[0]));
-}
-
-function getQuarterInvolved(quarter) {
-  const events = appData.events[quarter] || [];
-  const involved = new Set();
-  events.forEach(ev => {
-    const s = getScores(ev.id);
-    Object.entries(s).forEach(([pid, score]) => {
-      if (score > 0) involved.add(parseInt(pid));
-    });
-  });
-  return involved.size;
 }
 
 // ============================================================
-// RENDER HOME
+// HOME
 // ============================================================
-function renderHome() {
-  const total = PEOPLE.length;
-  const involved = getUniqueInvolvedCount();
-  const pct = Math.round(involved / total * 100);
-  const target = 152;
+function renderHome(){
+  const total=PEOPLE.length,inv=getUniqueInvolved(),pct=Math.round(inv/total*100),need=Math.max(0,152-inv);
+  document.getElementById('h-num').textContent=`${inv} из ${total}`;
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('h-need').textContent=need;
+  document.getElementById('pp-val').textContent=pct+'%';
+  document.getElementById('pp-fill').style.width=Math.min(100,inv/152*100)+'%';
+  document.getElementById('home-sub').textContent=curUser?`Вошёл: ${curUser.name}`:'Правохеттинское ЛПУМГ';
 
-  document.getElementById('hero-title').textContent = `${involved} из ${total}`;
-  document.getElementById('hero-pct').textContent = pct + '%';
-  document.getElementById('hero-need').textContent = Math.max(0, target - involved);
-  document.getElementById('progress-pct-text').textContent = pct + '%';
-  const fillPct = Math.min(100, involved / target * 100);
-  document.getElementById('progress-fill').style.width = fillPct + '%';
+  // Quarters
+  const qg=document.getElementById('qgrid');qg.innerHTML='';
+  Object.entries(Q_INFO).forEach(([qk,qi])=>{
+    const inv=getQInvolved(qk),done=inv>=qi.target;
+    const d=document.createElement('div');d.className='qcard';d.onclick=()=>openQuarter(qk);
+    d.innerHTML=`<div class="qcard-line" style="background:${qi.color}"></div>
+      <div class="qcard-q">${qi.name}</div>
+      <div class="qcard-name" style="color:${qi.color}">${qi.period}</div>
+      <div class="qcard-num" style="color:${done?'var(--green)':qi.color}">${inv}</div>
+      <div class="qcard-sub">вовлечено · цель ${qi.target}</div>
+      <div class="qmini"><div class="qmfill" style="width:${Math.min(100,inv/qi.target*100)}%;background:${qi.color}"></div></div>`;
+    qg.appendChild(d);
+  });
 
-  // Quarters grid
-  const qg = document.getElementById('quarters-grid');
-  qg.innerHTML = '';
-  Object.entries(Q_INFO).forEach(([qKey, qi]) => {
-    const inv = getQuarterInvolved(qKey);
-    const pctQ = Math.round(inv / total * 100);
-    const done = inv >= qi.target;
-    const card = document.createElement('div');
-    card.className = 'q-card';
-    card.onclick = () => openQuarter(qKey);
-    card.innerHTML = `
-      <div class="q-card-accent" style="background:${qi.color}"></div>
-      <div class="q-card-label">${qi.name}</div>
-      <div class="q-card-name" style="color:${qi.color}">${qi.period.split('–')[0]}–${qi.period.split('–')[1]}</div>
-      <div class="q-card-stat">
-        <div class="q-card-stat-val" style="color:${done?'var(--green)':qi.color}">${inv}</div>
-        <div class="q-card-stat-sub">вовлечено / цель ${qi.target}</div>
+  // Events grouped by quarter
+  const el=document.getElementById('home-evlist');el.innerHTML='';
+  Object.entries(Q_INFO).forEach(([qk,qi])=>{
+    const evs=D.events[qk]||[];
+    if(!evs.length)return;
+    const hdr=document.createElement('div');
+    hdr.style.cssText=`font-family:'Unbounded';font-size:9px;font-weight:700;color:${qi.color};letter-spacing:1.5px;text-transform:uppercase;padding:14px 0 8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between`;
+    hdr.innerHTML=`<span>${qk} · ${qi.period}</span><span style="color:var(--t3);font-size:10px">${getQInvolved(qk)}/${qi.target} чел. →</span>`;
+    hdr.onclick=()=>openQuarter(qk);
+    el.appendChild(hdr);
+    evs.forEach(ev=>renderEvCard(ev,el));
+  });
+}
+
+function renderEvCard(ev,container){
+  const cnt=getEvParticipants(ev.id);
+  const d=document.createElement('div');d.className='evcard';
+  d.onclick=()=>openEvent(ev);
+  d.innerHTML=`<div class="evic" style="background:${cnt>0?'rgba(34,211,165,.1)':'var(--s2)'}">${evIcon(ev.name)}</div>
+    <div class="evinfo"><div class="evname">${ev.name}</div><div class="evmeta">${ev.resp||''} · ${ev.date||''}</div></div>
+    <div class="evcnt ${cnt>0?'has':''}">${cnt}/${PEOPLE.length}</div>
+    <div class="ev-arr">›</div>`;
+  container.appendChild(d);
+}
+
+// ============================================================
+// QUARTER
+// ============================================================
+function openQuarter(qk){
+  curQ=qk;const qi=Q_INFO[qk];
+  document.getElementById('q-title').textContent=`${qk} · ${qi.period}`;
+  document.getElementById('q-sub').textContent=`вовлечено ${getQInvolved(qk)} чел. · цель ${qi.target}`;
+  const el=document.getElementById('q-evlist');el.innerHTML='';
+  (D.events[qk]||[]).forEach(ev=>renderEvCard(ev,el));
+  const add=document.createElement('div');
+  add.style.cssText='margin:4px 14px;background:var(--s1);border:1px dashed var(--b2);border-radius:var(--r);padding:14px;text-align:center;color:var(--t3);font-size:12px;cursor:pointer;';
+  add.textContent='＋ Добавить мероприятие';add.onclick=openNewEvForQ;
+  el.appendChild(add);
+  goScreen('quarter');
+}
+function openNewEvForQ(){document.getElementById('ne-q').value=curQ||'Q1';showModal('mod-new-ev');}
+
+// ============================================================
+// EVENT
+// ============================================================
+function openEvent(ev){
+  curEv=ev;deptFilter='all';
+  document.getElementById('ev-title').textContent=ev.name;
+  updateEvSub();renderDepts();renderPeople('');
+  document.getElementById('psearch').value='';
+  document.getElementById('search-clear-btn').style.display='none';
+  goScreen('event');
+}
+function updateEvSub(){
+  const c=getEvParticipants(curEv.id);
+  document.getElementById('ev-sub').textContent=`${c} из ${PEOPLE.length} отмечено`;
+}
+function clearSearch(){
+  document.getElementById('psearch').value='';
+  document.getElementById('search-clear-btn').style.display='none';
+  filterPeople();
+}
+function filterPeople(){
+  const q=document.getElementById('psearch').value;
+  document.getElementById('search-clear-btn').style.display=q?'flex':'none';
+  renderPeople(q);
+}
+function renderDepts(){
+  const depts=['all',...new Set(PEOPLE.map(p=>p.dept).filter(Boolean).sort())];
+  const c=document.getElementById('depts');c.innerHTML='';
+  depts.forEach(d=>{
+    const ch=document.createElement('div');ch.className='dchip'+(deptFilter===d?' on':'');
+    ch.textContent=d==='all'?'Все':d;
+    ch.onclick=()=>{deptFilter=d;renderDepts();filterPeople();};
+    c.appendChild(ch);
+  });
+}
+function renderPeople(q){
+  const scores=getScores(curEv.id);
+  let list=PEOPLE;
+  if(deptFilter!=='all')list=list.filter(p=>p.dept===deptFilter);
+  if(q){const ql=q.toLowerCase();list=list.filter(p=>p.fio.toLowerCase().includes(ql));}
+  list=[...list].sort((a,b)=>{
+    const sa=scores[a.id]||0,sb=scores[b.id]||0;
+    if(sa>0&&sb<=0)return -1;if(sb>0&&sa<=0)return 1;
+    return a.fio.localeCompare(b.fio,'ru');
+  });
+  const c=document.getElementById('plist');c.innerHTML='';
+  if(!list.length){c.innerHTML='<div class="empty"><div class="empty-ic">🔍</div><div class="empty-tx">Никого не найдено</div></div>';return;}
+  const totalEvs=getAllEvCount();
+  list.forEach(p=>{
+    const sc=scores[p.id],mk=isMK(p.fio);
+    const yearTotal=getPersonTotal(p.id);
+    const warn=yearTotal>0&&totalEvs>0&&yearTotal/totalEvs>0.6;
+    const hasComment=!!getComment(curEv.id,p.id);
+    const ini=initials(p.fio);
+    const hl=q?p.fio.replace(new RegExp(`(${q})`,'gi'),'<mark style="background:rgba(79,142,247,.3);color:var(--t1);border-radius:3px">$1</mark>'):p.fio;
+    const row=document.createElement('div');row.className='prow'+(hasComment?' has-comment':'');
+    row.onclick=()=>openPicker(p);
+    row.innerHTML=`<div class="pavatar${mk?' mk':''}">${ini}</div>
+      <div class="pinfo">
+        <div class="pfio">${hl}${warn?'<span class="warn">ЧАСТО</span>':''}</div>
+        <div class="pdept">${p.dept}${mk?' · МК СМР':''}</div>
       </div>
-      <div class="q-mini-bar"><div class="q-mini-fill" style="width:${Math.min(100,inv/qi.target*100)}%;background:${qi.color}"></div></div>
-    `;
-    qg.appendChild(card);
-  });
-
-  // Events grouped by quarter (show first 3 per quarter)
-  const el = document.getElementById('home-events-list');
-  el.innerHTML = '';
-  Object.entries(appData.events).forEach(([qKey, events]) => {
-    const qi = Q_INFO[qKey];
-    const header = document.createElement('div');
-    header.style.cssText = `font-size:12px;font-weight:700;color:${qi.color};text-transform:uppercase;letter-spacing:0.8px;padding:8px 0 4px;`;
-    header.textContent = `${qKey} · ${qi.period}`;
-    el.appendChild(header);
-    events.slice(0, 3).forEach(ev => renderEventCard(ev, el, qKey));
-    if (events.length > 3) {
-      const more = document.createElement('div');
-      more.style.cssText = 'text-align:center;color:var(--text3);font-size:12px;padding:8px;cursor:pointer;';
-      more.textContent = `Ещё ${events.length - 3} мероприятий →`;
-      more.onclick = () => openQuarter(qKey);
-      el.appendChild(more);
-    }
-  });
-}
-
-function renderEventCard(ev, container, qKey) {
-  const cnt = getEventParticipantCount(ev.id);
-  const card = document.createElement('div');
-  card.className = 'event-card';
-  card.onclick = () => openEvent(ev, qKey);
-  card.innerHTML = `
-    <div class="event-icon" style="background:${cnt>0?'rgba(34,197,94,0.1)':'var(--surface2)'}">
-      ${getEventIcon(ev.name)}
-    </div>
-    <div class="event-info">
-      <div class="event-name">${ev.name}</div>
-      <div class="event-meta">${ev.resp || ''} · ${ev.date || ''}</div>
-    </div>
-    <div class="event-count ${cnt>0?'has-data':''}">${cnt}</div>
-    <div class="event-arrow">›</div>
-  `;
-  container.appendChild(card);
-}
-
-// ============================================================
-// QUARTER SCREEN
-// ============================================================
-function openQuarter(qKey) {
-  currentQuarter = qKey;
-  const qi = Q_INFO[qKey];
-  document.getElementById('q-screen-title').textContent = `${qKey} — ${qi.period}`;
-  const inv = getQuarterInvolved(qKey);
-  document.getElementById('q-screen-sub').textContent = `Вовлечено: ${inv} чел. · Цель: ${qi.target}`;
-
-  const el = document.getElementById('q-events-list');
-  el.innerHTML = '';
-  const events = appData.events[qKey] || [];
-  events.forEach(ev => renderEventCard(ev, el, qKey));
-
-  // Кнопка добавить мероприятие в квартал
-  const addBtn = document.createElement('div');
-  addBtn.style.cssText = 'margin:8px 16px 0;background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:14px;text-align:center;color:var(--text3);font-size:13px;cursor:pointer;';
-  addBtn.textContent = '＋ Добавить мероприятие';
-  addBtn.onclick = () => { document.getElementById('new-ev-quarter').value = qKey; showModal('modal-create-event'); };
-  el.appendChild(addBtn);
-
-  showScreen('quarter');
-}
-
-// ============================================================
-// EVENT SCREEN
-// ============================================================
-function openEvent(ev, qKey) {
-  currentEvent = ev;
-  document.getElementById('ev-screen-title').textContent = ev.name;
-  updateEventSubtitle();
-  document.getElementById('people-search').value = '';
-  currentDeptFilter = 'all';
-  renderDeptFilter();
-  renderPeopleList('');
-  showScreen('event');
-}
-
-function updateEventSubtitle() {
-  const cnt = getEventParticipantCount(currentEvent.id);
-  const total = PEOPLE.length;
-  document.getElementById('ev-screen-sub').textContent = `${cnt} из ${total} отмечено`;
-}
-
-function renderDeptFilter() {
-  const depts = ['all', ...new Set(PEOPLE.map(p => p.dept).filter(Boolean).sort())];
-  const container = document.getElementById('dept-filter');
-  container.innerHTML = '';
-  depts.slice(0, 10).forEach(d => {
-    const chip = document.createElement('div');
-    chip.className = `filter-chip ${currentDeptFilter === d ? 'active' : ''}`;
-    chip.textContent = d === 'all' ? 'Все' : d;
-    chip.onclick = () => { currentDeptFilter = d; renderDeptFilter(); filterPeople(); };
-    container.appendChild(chip);
-  });
-}
-
-function filterPeople() {
-  const q = document.getElementById('people-search').value.trim();
-  renderPeopleList(q);
-}
-
-function renderPeopleList(query) {
-  const scores = getScores(currentEvent.id);
-  let list = PEOPLE;
-
-  if (currentDeptFilter !== 'all') {
-    list = list.filter(p => p.dept === currentDeptFilter);
-  }
-  if (query) {
-    const ql = query.toLowerCase();
-    list = list.filter(p => p.fio.toLowerCase().includes(ql));
-  }
-
-  // Сортировка: у кого есть оценка — наверх
-  list = [...list].sort((a,b) => {
-    const sa = scores[a.id] || 0;
-    const sb = scores[b.id] || 0;
-    if (sa > 0 && sb <= 0) return -1;
-    if (sb > 0 && sa <= 0) return 1;
-    return a.fio.localeCompare(b.fio, 'ru');
-  });
-
-  const container = document.getElementById('people-list');
-  container.innerHTML = '';
-
-  if (list.length === 0) {
-    container.innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">Никого не найдено</div></div>';
-    return;
-  }
-
-  // Считаем общее число участий человека за год
-  const totals = getPersonTotalEvents();
-  const allEvCount = Object.keys(appData.scores).length;
-
-  list.forEach(p => {
-    const score = scores[p.id];
-    const mk = isMK(p.fio);
-    const yearCount = totals[p.id] || 0;
-    const tooActive = yearCount > 0 && allEvCount > 0 && yearCount / Math.max(allEvCount, 1) > 0.6;
-
-    const initials = p.fio.split(' ').slice(0,2).map(w => w[0]).join('');
-    const scoreClass = score === undefined || score === null ? 's0' : score === 1 ? 's1' : score === 2 ? 's2' : score === 3 ? 's3' : 'sm1';
-    const scoreText = score === undefined || score === null ? '·' : score === -1 ? '✕' : score;
-
-    const fioDisplay = query ? p.fio.replace(new RegExp(`(${query})`, 'gi'), '<mark>$1</mark>') : p.fio;
-
-    const row = document.createElement('div');
-    row.className = 'person-row';
-    row.onclick = () => openPicker(p);
-    row.innerHTML = `
-      <div class="person-avatar ${mk ? 'mk' : ''}">${initials}</div>
-      <div class="person-info">
-        <div class="person-fio">${fioDisplay}${tooActive ? '<span class="warn-badge">часто</span>' : ''}</div>
-        <div class="person-dept">${p.dept}${mk ? ' · МК СМР' : ''}</div>
-      </div>
-      <div class="score-badge ${scoreClass}">${scoreText}</div>
-    `;
-    container.appendChild(row);
+      <div class="pbadge ${scoreClass(sc)}" style="background:${scoreBg(sc)};color:${scoreColor(sc)}">${scoreText(sc)}</div>`;
+    c.appendChild(row);
   });
 }
 
 // ============================================================
 // SCORE PICKER
 // ============================================================
-function openPicker(person) {
-  pickerPersonId = person.id;
-  document.getElementById('picker-name').textContent = person.fio;
-  document.getElementById('picker-dept').textContent = person.dept + ' · ' + person.position;
-
-  const scores = getScores(currentEvent.id);
-  const cur = scores[person.id];
-  document.querySelectorAll('.picker-opt').forEach(o => o.classList.remove('selected'));
-  if (cur === null || cur === undefined) document.querySelector('.opt-none').classList.add('selected');
-  else if (cur === 1) document.querySelector('.opt-1').classList.add('selected');
-  else if (cur === 2) document.querySelector('.opt-2').classList.add('selected');
-  else if (cur === 3) document.querySelector('.opt-3').classList.add('selected');
-  else if (cur === -1) document.querySelector('.opt-m1').classList.add('selected');
-
-  document.getElementById('score-picker-overlay').classList.remove('hidden');
+function openPicker(person){
+  pickerPid=person.id;pickerPendingScore=undefined;
+  document.getElementById('sp-name').textContent=person.fio;
+  document.getElementById('sp-dept').textContent=person.dept+' · '+person.position;
+  const cur=getScores(curEv.id)[person.id];
+  document.getElementById('comment-input').value=getComment(curEv.id,person.id);
+  // Highlight current score
+  ['so-none','so-1','so-2','so-3','so-m'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  if(cur===null||cur===undefined)document.getElementById('so-none').classList.add('active');
+  else if(cur===1)document.getElementById('so-1').classList.add('active');
+  else if(cur===2)document.getElementById('so-2').classList.add('active');
+  else if(cur===3)document.getElementById('so-3').classList.add('active');
+  else if(cur===-1)document.getElementById('so-m').classList.add('active');
+  pickerPendingScore=cur;
+  document.getElementById('picker-overlay').classList.remove('hide');
+  setTimeout(()=>document.getElementById('comment-input').blur(),100);
+}
+function selScore(val){
+  vib([15]);pickerPendingScore=val;
+  ['so-none','so-1','so-2','so-3','so-m'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  const map={null:'so-none',1:'so-1',2:'so-2',3:'so-3',[-1]:'so-m'};
+  const key=val===null?'so-none':val===1?'so-1':val===2?'so-2':val===3?'so-3':'so-m';
+  document.getElementById(key).classList.add('active');
+}
+function saveScore(){
+  if(!curEv||pickerPid===null)return;
+  const val=pickerPendingScore;
+  const comment=document.getElementById('comment-input').value.trim();
+  if(!D.scores[curEv.id])D.scores[curEv.id]={};
+  if(!D.comments[curEv.id])D.comments[curEv.id]={};
+  if(val===null||val===undefined){
+    delete D.scores[curEv.id][pickerPid];
+    delete D.comments[curEv.id][pickerPid];
+  } else {
+    D.scores[curEv.id][pickerPid]=val;
+    if(comment)D.comments[curEv.id][pickerPid]=comment;
+    else delete D.comments[curEv.id][pickerPid];
+  }
+  save();vib([30]);
+  document.getElementById('picker-overlay').classList.add('hide');
+  updateEvSub();filterPeople();
+  toast(val===null?'Оценка снята':`Сохранено: ${val===-1?'−1':val}${comment?' + комментарий':''}`);
+}
+function closePicker(e){
+  if(e&&e.target!==document.getElementById('picker-overlay'))return;
+  document.getElementById('picker-overlay').classList.add('hide');
+}
+function markMK(){
+  if(!curEv)return;
+  if(!D.scores[curEv.id])D.scores[curEv.id]={};
+  let n=0;
+  PEOPLE.forEach(p=>{if(isMK(p.fio)){D.scores[curEv.id][p.id]=2;n++;}});
+  save();vib([30,40,30]);updateEvSub();filterPeople();
+  toast(`✅ Отмечено ${n} участников МК (оценка 2)`);
 }
 
-function closePicker(e) {
-  if (e && e.target !== document.getElementById('score-picker-overlay')) return;
-  document.getElementById('score-picker-overlay').classList.add('hidden');
+// ============================================================
+// ALL PEOPLE SCREEN
+// ============================================================
+function renderAllPeople(){
+  document.getElementById('ppl-sub').textContent=`${PEOPLE.length} молодых работников`;
+  const depts=['all',...new Set(PEOPLE.map(p=>p.dept).filter(Boolean).sort())];
+  const dc=document.getElementById('ppl-depts');dc.innerHTML='';
+  depts.forEach(d=>{
+    const ch=document.createElement('div');ch.className='dchip'+(pplDeptFilter===d?' on':'');
+    ch.textContent=d==='all'?'Все':d;
+    ch.onclick=()=>{pplDeptFilter=d;renderAllPeople();};
+    dc.appendChild(ch);
+  });
+  filterAllPeople();
+}
+function filterAllPeople(){
+  const q=(document.getElementById('ppl-search').value||'').toLowerCase();
+  let list=PEOPLE;
+  if(pplDeptFilter!=='all')list=list.filter(p=>p.dept===pplDeptFilter);
+  if(q)list=list.filter(p=>p.fio.toLowerCase().includes(q)||p.dept.toLowerCase().includes(q));
+  list=[...list].sort((a,b)=>a.fio.localeCompare(b.fio,'ru'));
+  const c=document.getElementById('ppl-list');c.innerHTML='';
+  if(!list.length){c.innerHTML='<div class="empty"><div class="empty-ic">🔍</div><div class="empty-tx">Никого не найдено</div></div>';return;}
+  list.forEach(p=>{
+    const mk=isMK(p.fio),total=getPersonTotal(p.id);
+    const ini=initials(p.fio);
+    const row=document.createElement('div');row.className='prow';
+    row.onclick=()=>openPersonDetail(p);
+    row.innerHTML=`<div class="pavatar${mk?' mk':''}">${ini}</div>
+      <div class="pinfo">
+        <div class="pfio">${p.fio}</div>
+        <div class="pdept">${p.dept}</div>
+      </div>
+      <div class="pbadge b${total>0?'2':'0'}" style="background:${total>0?'rgba(34,211,165,.12)':'var(--s2)'};color:${total>0?'var(--green)':'var(--t3)'};font-size:12px">${total}</div>`;
+    c.appendChild(row);
+  });
 }
 
-function setScore(val) {
-  if (navigator.vibrate) navigator.vibrate(30);
-  if (!currentEvent || pickerPersonId === null) return;
-  if (!appData.scores[currentEvent.id]) appData.scores[currentEvent.id] = {};
-  if (val === null) delete appData.scores[currentEvent.id][pickerPersonId];
-  else appData.scores[currentEvent.id][pickerPersonId] = val;
-  saveData();
-  document.getElementById('score-picker-overlay').classList.add('hidden');
-  updateEventSubtitle();
-  filterPeople();
-  showToast(val === null ? 'Оценка снята' : `Поставлено: ${val === -1 ? '−1' : val}`);
+// ============================================================
+// PERSON DETAIL
+// ============================================================
+function editComment(pid, eid, evName){
+  const cur = getComment(eid, pid);
+  const newCom = prompt(`Комментарий для «${evName}»:\n(оставьте пустым чтобы удалить)`, cur);
+  if(newCom === null) return; // отмена
+  if(!D.comments[eid]) D.comments[eid]={};
+  if(newCom.trim()) D.comments[eid][pid]=newCom.trim();
+  else delete D.comments[eid][pid];
+  save(); toast('💬 Комментарий сохранён');
+  // Обновляем модалку
+  const p = PEOPLE.find(x=>x.id===pid);
+  if(p) openPersonDetail(p);
+}
+
+function openPersonDetail(person){
+  const mk=isMK(person.fio);
+  const ini=initials(person.fio);
+  const total=getPersonTotal(person.id);
+  // История участий
+  const history=[];
+  Object.values(D.events).flat().forEach(ev=>{
+    const sc=getScores(ev.id)[person.id];
+    const cm=getComment(ev.id,person.id);
+    if(sc!==undefined&&sc!==null)history.push({ev,sc,cm});
+  });
+  let histHTML='';
+  if(history.length){
+    histHTML=history.map(h=>`
+      <div class="ev-history-item">
+        <div class="evh-badge" style="background:${scoreBg(h.sc)};color:${scoreColor(h.sc)}">${scoreText(h.sc)}</div>
+        <div class="evh-info">
+          <div class="evh-name">${h.ev.name} <span style="color:var(--t3);font-size:9px">${h.ev.date||''}</span></div>
+          ${h.cm?`<div class="evh-comment">"${h.cm}"</div>`:'<div class="evh-comment" style="color:var(--t3);opacity:.5">нет комментария</div>'}
+        </div>
+        <div onclick="editComment(${person.id},'${h.ev.id}','${h.ev.name.replace(/'/g,"\\'")}');event.stopPropagation()" style="width:30px;height:30px;border-radius:8px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;flex-shrink:0">✏️</div>
+      </div>`).join('');
+  } else {
+    histHTML='<div style="color:var(--t3);font-size:13px;padding:10px 0">Нет участий в мероприятиях</div>';
+  }
+  const content=`
+    <div style="padding:20px 0 10px">
+      <div class="person-modal-avatar${mk?' mk':''}">${ini}</div>
+      ${mk?'<div class="tag-mk">⭐ Участник МК СМР</div>':''}
+      <div style="font-family:\'Unbounded\';font-size:18px;font-weight:700;margin-bottom:4px">${person.fio}</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:4px">${person.dept}</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:20px">${person.position}</div>
+      <div style="display:flex;gap:10px;margin-bottom:20px">
+        <div class="hstat" style="flex:1"><div class="hstat-val" style="color:var(--green);font-size:22px">${total}</div><div class="hstat-lb">мероприятий</div></div>
+        <div class="hstat" style="flex:1"><div class="hstat-val" style="color:var(--a2);font-size:22px">${total>0?Math.round(total/getAllEvCount()*100):0}%</div><div class="hstat-lb">активность</div></div>
+      </div>
+      <div style="font-family:\'Unbounded\';font-size:10px;font-weight:700;color:var(--t3);letter-spacing:1px;margin-bottom:10px">ИСТОРИЯ УЧАСТИЙ</div>
+      ${histHTML}
+      <div style="height:14px"></div>
+      ${curUser&&curUser.role==='admin'?`<button class="btn-secondary" onclick="editPerson(${person.id})">✏️ Редактировать</button><button class="btn-danger" onclick="deletePerson(${person.id})">🗑 Удалить из списка</button>`:''}
+      <div style="height:8px"></div>
+    </div>`;
+  document.getElementById('person-detail-content').innerHTML=content;
+  showModal('mod-person-detail');
+}
+function editPerson(id){
+  const p=PEOPLE.find(x=>x.id===id);if(!p)return;
+  closeModal();
+  document.getElementById('add-person-title').textContent='Редактировать';
+  document.getElementById('ap-fio').value=p.fio;
+  document.getElementById('ap-dept').value=p.dept;
+  document.getElementById('ap-pos').value=p.position;
+  document.getElementById('ap-edit-id').value=id;
+  showModal('mod-add-person');
+}
+function deletePerson(id){
+  if(!confirm('Удалить человека из списка?'))return;
+  PEOPLE=PEOPLE.filter(p=>p.id!==id);D.people=PEOPLE;save();
+  closeModal();toast('🗑 Удалено');renderAllPeople();
 }
 
 // ============================================================
 // CREATE EVENT
 // ============================================================
-function createEvent() {
-  const name = document.getElementById('new-ev-name').value.trim();
-  const date = document.getElementById('new-ev-date').value;
-  const quarter = document.getElementById('new-ev-quarter').value;
-  const direction = document.getElementById('new-ev-direction').value;
-  const resp = document.getElementById('new-ev-resp').value.trim();
+function createEvent(){
+  const name=document.getElementById('ne-name').value.trim();
+  if(!name){toast('⚠️ Введите название');return;}
+  const ev={id:'c_'+Date.now(),name,date:document.getElementById('ne-date').value,dir:document.getElementById('ne-dir').value,resp:document.getElementById('ne-resp').value.trim()};
+  const q=document.getElementById('ne-q').value;
+  if(!D.events[q])D.events[q]=[];
+  D.events[q].push(ev);save();
+  document.getElementById('ne-name').value='';document.getElementById('ne-date').value='';document.getElementById('ne-resp').value='';
+  closeModal();renderHome();toast('✅ Мероприятие создано!');
+}
 
-  if (!name) { showToast('Введите название!'); return; }
-
-  const id = 'custom_' + Date.now();
-  const ev = { id, name, date, direction, resp };
-  if (!appData.events[quarter]) appData.events[quarter] = [];
-  appData.events[quarter].push(ev);
-  saveData();
-
-  document.getElementById('new-ev-name').value = '';
-  document.getElementById('new-ev-date').value = '';
-  document.getElementById('new-ev-resp').value = '';
-  closeModal();
-  renderHome();
-  showToast('✅ Мероприятие создано!');
+// ============================================================
+// SAVE PERSON
+// ============================================================
+function savePerson(){
+  const fio=document.getElementById('ap-fio').value.trim();
+  if(!fio){toast('⚠️ Введите ФИО');return;}
+  const dept=document.getElementById('ap-dept').value.trim();
+  const pos=document.getElementById('ap-pos').value.trim();
+  const editId=+document.getElementById('ap-edit-id').value;
+  if(editId){
+    const p=PEOPLE.find(x=>x.id===editId);
+    if(p){p.fio=fio;p.dept=dept;p.position=pos;}
+  } else {
+    const newId=Math.max(...PEOPLE.map(p=>p.id),0)+1;
+    PEOPLE.push({id:newId,fio,dept,position:pos});
+  }
+  D.people=PEOPLE;save();
+  document.getElementById('ap-fio').value='';document.getElementById('ap-dept').value='';
+  document.getElementById('ap-pos').value='';document.getElementById('ap-edit-id').value='';
+  document.getElementById('add-person-title').textContent='Добавить человека';
+  closeModal();toast(editId?'✅ Данные обновлены':'✅ Человек добавлен');renderAllPeople();
 }
 
 // ============================================================
 // STATS
 // ============================================================
-function renderStats() {
-  const total = PEOPLE.length;
-  const involved = getUniqueInvolvedCount();
-  const pct = Math.round(involved / total * 100);
+function renderStats(){
+  const total=PEOPLE.length,inv=getUniqueInvolved(),pct=Math.round(inv/total*100);
+  const evCount=getAllEvCount();
+  document.getElementById('stat-grid').innerHTML=`
+    <div class="stat-card"><div class="stat-val" style="color:var(--a2)">${inv}</div><div class="stat-lb">Вовлечено всего</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:${pct>=85?'var(--green)':'var(--yellow)'}">${pct}%</div><div class="stat-lb">Процент вовлечённости</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--green)">${Math.max(0,152-inv)}</div><div class="stat-lb">Осталось до цели</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--purple)">${evCount}</div><div class="stat-lb">Мероприятий в плане</div></div>`;
 
-  // Stats grid
-  const sg = document.getElementById('stats-grid');
-  sg.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-card-val" style="color:var(--accent2)">${involved}</div>
-      <div class="stat-card-label">Вовлечено всего</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-val" style="color:${pct>=85?'var(--green)':'var(--yellow)'}">${pct}%</div>
-      <div class="stat-card-label">% вовлечённости</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-val" style="color:var(--green)">${Math.max(0,152-involved)}</div>
-      <div class="stat-card-label">Осталось до цели</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-val" style="color:var(--purple)">${Object.values(appData.events).flat().length}</div>
-      <div class="stat-card-label">Мероприятий</div>
-    </div>
-  `;
-
-  // Top list
-  const totals = getPersonTotalEvents();
-  const sorted = PEOPLE.filter(p => totals[p.id] > 0).sort((a,b) => totals[b.id] - totals[a.id]).slice(0, 15);
-  const tl = document.getElementById('top-list');
-  tl.innerHTML = '';
-  if (sorted.length === 0) {
-    tl.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Пока нет данных</div></div>';
-    return;
-  }
-  sorted.forEach((p, i) => {
-    const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
-    const row = document.createElement('div');
-    row.className = 'top-item';
-    row.innerHTML = `
-      <div class="top-rank ${rankClass}">${i+1}</div>
-      <div class="top-info">
-        <div class="top-name">${p.fio}</div>
-        <div class="top-count">${p.dept}</div>
-      </div>
-      <div class="top-score">${totals[p.id]}</div>
-    `;
-    tl.appendChild(row);
+  // Top
+  const totals={};PEOPLE.forEach(p=>totals[p.id]=getPersonTotal(p.id));
+  const sorted=PEOPLE.filter(p=>totals[p.id]>0).sort((a,b)=>totals[b.id]-totals[a.id]).slice(0,15);
+  const tl=document.getElementById('top-list');tl.innerHTML='';
+  if(!sorted.length){tl.innerHTML='<div class="empty"><div class="empty-ic">📭</div><div class="empty-tx">Пока нет данных</div></div>';return;}
+  sorted.forEach((p,i)=>{
+    const rk=i===0?'g1':i===1?'g2':i===2?'g3':'';
+    const d=document.createElement('div');d.className='top-item';d.onclick=()=>openPersonDetail(p);
+    d.innerHTML=`<div class="top-rank ${rk}">${i+1}</div>
+      <div class="top-info"><div class="top-name">${p.fio}</div><div class="top-dept">${p.dept}</div></div>
+      <div class="top-score">${totals[p.id]}</div>`;
+    tl.appendChild(d);
   });
+
+  // Score distribution
+  let c1=0,c2=0,c3=0,cm=0;
+  Object.values(D.scores).forEach(ev=>Object.values(ev).forEach(v=>{if(v===1)c1++;else if(v===2)c2++;else if(v===3)c3++;else if(v===-1)cm++;}));
+  const total2=c1+c2+c3+cm||1;
+  document.getElementById('score-dist').innerHTML=`
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:6px">
+      <span>1 — Пришёл: <b style="color:var(--a2)">${c1}</b></span>
+      <span>2 — Активно: <b style="color:var(--green)">${c2}</b></span>
+      <span>3 — Орг: <b style="color:var(--yellow)">${c3}</b></span>
+      <span>−1: <b style="color:var(--red)">${cm}</b></span>
+    </div>
+    <div class="dist-bar">
+      <div class="dist-seg" style="flex:${c1};background:var(--a)"></div>
+      <div class="dist-seg" style="flex:${c2};background:var(--green)"></div>
+      <div class="dist-seg" style="flex:${c3};background:var(--yellow)"></div>
+      <div class="dist-seg" style="flex:${cm};background:var(--red)"></div>
+    </div>`;
 }
 
 // ============================================================
-// EXPORT EXCEL
+// EXPORT
 // ============================================================
-function exportExcel() {
-  // CSV как простая выгрузка
-  const rows = [['№', 'ФИО', 'Отдел', 'Должность', 'Всего участий']];
-  const totals = getPersonTotalEvents();
-  
-  // Добавляем заголовки мероприятий
-  const allEvents = Object.values(appData.events).flat();
-  rows[0].push(...allEvents.map(e => e.name));
-
-  PEOPLE.forEach(p => {
-    const row = [p.id, p.fio, p.dept, p.position, totals[p.id] || 0];
-    allEvents.forEach(ev => {
-      const s = getScores(ev.id);
-      row.push(s[p.id] !== undefined ? s[p.id] : '');
-    });
+function exportCSV(){
+  const allEvs=Object.values(D.events).flat();
+  const rows=[['№','ФИО','Отдел','Должность','Всего участий',...allEvs.map(e=>e.name)]];
+  PEOPLE.forEach(p=>{
+    const row=[p.id,p.fio,p.dept,p.position,getPersonTotal(p.id)];
+    allEvs.forEach(ev=>{const s=getScores(ev.id);row.push(s[p.id]!==undefined?s[p.id]:'');});
     rows.push(row);
   });
-
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'МК_СМР_Вовлечённость_2026.csv';
-  a.click(); URL.revokeObjectURL(url);
-  showToast('📊 Файл скачан!');
+  dlCSV(rows,'МК_СМР_Вовлечённость_2026.csv');toast('📊 CSV скачан!');
 }
-
-function exportJSON() {
-  const json = JSON.stringify(appData, null, 2);
-  const blob = new Blob([json], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = `МК_СМР_backup_${new Date().toISOString().slice(0,10)}.json`;
-  a.click(); URL.revokeObjectURL(url);
-  showToast('💾 Резервная копия сохранена!');
-}
-
-function importJSON() { document.getElementById('import-file').click(); }
-
-function doImport(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    try {
-      appData = JSON.parse(ev.target.result);
-      saveData(); renderHome();
-      showToast('✅ Данные восстановлены!');
-    } catch { showToast('❌ Ошибка файла'); }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-}
-
-function confirmReset() {
-  if (confirm('Сбросить ВСЕ данные? Это действие нельзя отменить!')) {
-    appData = { events: JSON.parse(JSON.stringify(DEFAULT_EVENTS)), scores: {} };
-    saveData(); renderHome();
-    showToast('🗑 Данные сброшены');
-  }
-}
-
-// ============================================================
-// MODAL
-// ============================================================
-function showModal(id) {
-  document.getElementById(id).classList.remove('hidden');
-}
-function closeModal(e) {
-  if (e && e.target !== e.currentTarget) return;
-  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.add('hidden'));
-}
-
-// ============================================================
-// TOAST
-// ============================================================
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
-}
-
-// ============================================================
-// MARK ALL MK
-function markAllMK() {
-  if (!currentEvent) return;
-  if (!appData.scores[currentEvent.id]) appData.scores[currentEvent.id] = {};
-  let count = 0;
-  PEOPLE.forEach(p => {
-    if (isMK(p.fio)) {
-      appData.scores[currentEvent.id][p.id] = 2;
-      count++;
-    }
+function exportCSVComments(){
+  const allEvs=Object.values(D.events).flat();
+  const rows=[['ФИО','Отдел','Мероприятие','Дата','Оценка','Комментарий']];
+  PEOPLE.forEach(p=>{
+    allEvs.forEach(ev=>{
+      const sc=getScores(ev.id)[p.id];
+      if(sc!==undefined&&sc!==null){
+        const cm=getComment(ev.id,p.id);
+        rows.push([p.fio,p.dept,ev.name,ev.date||'',sc,cm]);
+      }
+    });
   });
-  saveData();
-  updateEventSubtitle();
-  filterPeople();
-  if (navigator.vibrate) navigator.vibrate([30,50,30]);
-  showToast('✅ Отмечено ' + count + ' участников МК');
+  dlCSV(rows,'МК_СМР_С_Комментариями_2026.csv');toast('💬 CSV с комментариями скачан!');
 }
-
+function dlCSV(rows,fname){
+  const csv=rows.map(r=>r.map(v=>`"${String(v===null||v===undefined?'':v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;a.click();URL.revokeObjectURL(a.href);
+}
+function exportJSON(){
+  const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`МК_СМР_backup_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);toast('💾 Копия сохранена!');
+}
+function importJSON(){document.getElementById('imp-file').click();}
+function doImport(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{try{D=JSON.parse(ev.target.result);PEOPLE=D.people||PEOPLE;save();renderHome();toast('✅ Данные восстановлены!');}catch{toast('❌ Ошибка файла');}};
+  r.readAsText(f);e.target.value='';
+}
+function confirmReset(){
+  if(confirm('Сбросить ВСЕ данные? Это нельзя отменить!'))
+    {D={events:JSON.parse(JSON.stringify(EVENTS_DEFAULT)),scores:{},comments:{},people:null};PEOPLE=ORIG_PEOPLE
+;save();renderHome();toast('🗑 Данные сброшены');}
+}
 
 // ============================================================
-// PIN AUTH
+// MODALS
 // ============================================================
-const PINS = {
-  '1209': { name: 'Родион', role: 'admin' },
-  '3107': { name: 'Григорий', role: 'viewer' }
-};
-
-let pinInput = '';
-let currentUser = null;
-
-function pinPress(digit) {
-  if (pinInput.length >= 4) return;
-  if (navigator.vibrate) navigator.vibrate(15);
-  pinInput += digit;
-  updatePinDots();
-  if (pinInput.length === 4) {
-    setTimeout(checkPin, 150);
-  }
+function showModal(id){document.getElementById(id).classList.remove('hide');}
+function closeModal(e){
+  if(e&&e.target!==e.currentTarget)return;
+  document.querySelectorAll('.modal-over').forEach(m=>m.classList.add('hide'));
 }
-
-function pinDel() {
-  if (pinInput.length === 0) return;
-  if (navigator.vibrate) navigator.vibrate(10);
-  pinInput = pinInput.slice(0, -1);
-  updatePinDots();
-}
-
-function updatePinDots() {
-  for (let i = 0; i < 4; i++) {
-    const dot = document.getElementById('dot-' + i);
-    dot.classList.toggle('filled', i < pinInput.length);
-    dot.classList.remove('error', 'success');
-  }
-}
-
-function checkPin() {
-  const user = PINS[pinInput];
-  if (user) {
-    // Успех
-    for (let i = 0; i < 4; i++) {
-      const dot = document.getElementById('dot-' + i);
-      dot.classList.remove('filled');
-      dot.classList.add('success');
-    }
-    if (navigator.vibrate) navigator.vibrate([30, 50, 80]);
-    currentUser = user;
-    setTimeout(() => {
-      document.getElementById('screen-login').classList.add('hidden');
-      showScreen('home', false);
-    }, 500);
-  } else {
-    // Ошибка
-    for (let i = 0; i < 4; i++) {
-      const dot = document.getElementById('dot-' + i);
-      dot.classList.remove('filled');
-      dot.classList.add('error');
-    }
-    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-    const dotsEl = document.getElementById('pin-dots');
-    dotsEl.classList.add('shake');
-    setTimeout(() => dotsEl.classList.remove('shake'), 400);
-    
-    const errEl = document.getElementById('login-error');
-    errEl.textContent = 'Неверный PIN-код';
-    errEl.style.opacity = '1';
-    
-    setTimeout(() => {
-      pinInput = '';
-      updatePinDots();
-      errEl.style.opacity = '0';
-    }, 1200);
-  }
-}
-
-// Определяем время суток для приветствия
-function getGreeting() {
-  const h = new Date().getHours();
-  if (h >= 5 && h < 12) return 'Доброе утро! 🌅';
-  if (h >= 12 && h < 17) return 'Добрый день! ☀️';
-  if (h >= 17 && h < 22) return 'Добрый вечер! 🌆';
-  return 'Доброй ночи! 🌙';
-}
-
-document.getElementById('login-greeting').textContent = getGreeting();
 
 // ============================================================
 // INIT
 // ============================================================
-// Показываем экран входа при старте
-document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
-document.getElementById('screen-login').classList.remove('hidden');
-
+document.getElementById('bnav').style.display='none';
 </script>
 
 </body>
